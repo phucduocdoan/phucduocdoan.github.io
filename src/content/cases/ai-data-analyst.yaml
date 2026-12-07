@@ -2,13 +2,13 @@ order: 1
 short: "AI data analyst"
 title: "An AI data analyst whose numbers you can check"
 rowTitle: "AI data analyst: answers from your spreadsheets that you can check"
-description: "A chat agent that answers questions over CSV and Excel files with numbers computed by pandas code it runs and fixes. 17 of 19 right in a small Gemini re-run."
+description: "Ask your spreadsheets a question in plain language and get a number you can check. 17 of 19 right on a small benchmark I wrote."
 row:
   summary: "Ask your spreadsheets a question in plain language and get a number you can check. The agent finds the right file, computes the answer with code instead of guessing, and shows where each number came from."
   project: "Personal project"
   part: "All of it, sole author."
   measured: "17 of 19 right on a 19-question benchmark I wrote over public financial statements."
-sub: "Ask a question in plain language over a folder of CSV and Excel files and get the number back, with the calculation behind it. No formulas to write, and a check flags any number in the answer that the calculation did not produce."
+sub: "Ask a question in plain language over a folder of CSV and Excel files and get the number back, with the calculation behind it. No formulas to write."
 spec:
   type: "Personal project, sole author"
   stack: "Python, LangGraph, FastAPI, pandas"
@@ -27,11 +27,11 @@ video:
   poster: "/media/case1-poster.png"
   width: 1440
   height: 900
-  caption: "One real run on a sample sales file. Idle waits, mostly for the model, are shortened; nothing else is edited."
+  caption: "One real run on a sample sales file. Idle waits, mostly for the model, are shortened (uncut, the first answer took 76 s); nothing else is edited."
 problem: "Sales and finance data usually sits in many spreadsheets, and each new question means finding the right file and writing formulas, or waiting for someone who can. A chatbot that does the arithmetic itself can give a confident wrong number, which is worse than no answer."
 built:
-  - "Finds the right file on its own: each file is profiled and indexed. On the benchmark it picked the right table for all 19 questions, among 20 files with the same columns."
-  - "Calculates instead of guessing: the agent writes pandas code, runs it in a separate process and fixes its own errors before it answers."
+  - "Finds the right file on its own: each file is summarized and indexed. On the benchmark it picked the right table for all 19 questions, among 20 files with the same columns."
+  - "Calculates instead of guessing: the agent writes Python code and runs it in a separate process; when the code fails, it reads the error and tries again."
   - "Shows its work: each answer comes with the code and output behind it. Click a number in a result table to see where it came from; a badge flags numbers the output does not contain."
 figures:
   - src: "/img/case1-2-highlight.png"
@@ -50,7 +50,7 @@ figures:
     alt: "Summary card after upload with row counts, column types and suggested questions"
     caption: "After upload: a quick health check of the file and suggested questions based on its columns."
 results:
-  lead: "19 questions I wrote over the public financial statements of five Vietnamese listed companies, run with Gemini 3.8 Flash on 30 Nov 2026."
+  lead: "19 questions I wrote over the public financial statements of five Vietnamese listed companies, run once with Gemini 3.8 Flash on 30 Nov 2026."
   table:
     head:
       - "Set"
@@ -63,5 +63,5 @@ results:
   basis:
   - "A small benchmark I wrote myself, so a sanity check rather than a production accuracy figure. Both misses had the right digits; the scorer misread the thousands separators."
 mine:
-  - "All of it, sole author: the agent, retrieval, evaluation, API and UI. I write the specs, tests and evals; AI coding agents do much of the implementation."
+  - "All of it, sole author: the agent, retrieval, evaluation, API and UI. I write the specs, tests and evals; AI coding agents do much of the typing."
 cta: "Questions about the agent or the benchmark are welcome."
