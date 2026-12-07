@@ -1,0 +1,88 @@
+order: 2
+short: "Cited AI tutor"
+title: "An AI tutor that cites the textbook pages it uses"
+rowTitle: "AI tutor: cites the textbook pages it uses"
+description: "An AI tutor that cites the textbook pages it uses, built on a retrieval engine made for Vietnamese school textbooks. hit@5 rose from 0.71 to 0.97 on a 96-question eval, run locally."
+row:
+  summary: "Vietnamese school textbooks go through OCR, hybrid search and reranking into a tool-calling tutor. Piloted at schools in northern Vietnam."
+  project: "Techainer + personal"
+  part: "Sole engineer on the retrieval engine, the tutor app and the exercise-lookup tool."
+  measured: "Right page in the top 5: 0.71 → 0.97 on my 96-question eval."
+sub: "Vietnamese school textbooks go through OCR, hybrid search and reranking into a tool-calling tutor. Its answers cite the textbook pages they use, so a student or teacher can check them."
+spec:
+  type: "Sole engineer: two personal projects and a Techainer tool"
+  stack: "Python, FastAPI, React, RAG"
+  measured: "hit@5 0.71 → 0.97 on 96 questions"
+  status: "Piloted at schools, no usage figures"
+cover:
+  src: "/img/case3-cover.png"
+  width: 1600
+  height: 1000
+  alt: "Tutor app with a statistics textbook page open in the reader and a chat panel beside it showing an answer with citations"
+  caption: "Reader and chat side by side, local run: page 7 of OpenStax Introductory Statistics, chapter 3 (24 pages), is open, and the answer cites pages 7 and 8. The chapter went through the real 8-stage ingestion pipeline, with OCR by MinerU2.5 on vLLM. The app's interface is Vietnamese; the book and the answer are English. The answer came from Gemini (gemini-3.5-flash-lite). Demo user and demo course, 2 questions asked in total."
+og: "/og/cited-ai-tutor-rag.png"
+problem: "Plain fixed-size-chunk RAG over OCR'd school books gives weak evidence: OCR noise, lost chapter structure, and answers a student cannot verify. A tutor that sounds right but cites nothing, or invents an exercise that is not on the requested page, is worse than no tutor."
+built:
+  - "A retrieval engine, built for Vietnamese school textbooks, OCRs the pages and keeps their chapter and section structure."
+  - "Retrieval is hybrid keyword and vector search followed by reranking."
+  - "A tool-calling tutor agent uses it as a search tool, can fetch chunks or pages, and abstains or asks for clarification instead of guessing. It streams answers with citations that link to the source page."
+  - "A separate exercise-lookup tool finds the question for a page label or a fragment of an exercise. It returns nothing, with a reason, when the book is unknown, the label is not on the page or the numbers changed. These guards reduce false matches and do not remove them: 22.7% of trap queries still matched in a local re-run."
+  - "Offline eval harnesses cover retrieval, answers, citations and the agent."
+figures:
+  - src: "/img/case3-2-highlight.png"
+    width: 1600
+    height: 1000
+    alt: "Reader showing the cited paragraphs highlighted on page 7 of the textbook next to the chat answer"
+    caption: "Clicking a citation chip highlights the cited blocks on page 7, section 3.2 on independent and mutually exclusive events. Same local run and demo course."
+  - src: "/img/case3-4-formulas.png"
+    width: 1600
+    height: 1000
+    alt: "Second answer with the addition rule written as rendered formulas, citing pages 14 and 15"
+    caption: "The answer to a second question, \"What is the addition rule for the probability of A OR B, and what is the formula?\". It renders the formulas as LaTeX and cites pages 14 and 15. The long formula is clipped at the edge of the chat panel; that is how the app behaves. The reader is still on page 7 until a citation is clicked."
+  - src: "/img/case3-3-jump.png"
+    width: 1600
+    height: 1000
+    alt: "Reader jumped to page 14 with the cited paragraph highlighted next to the second answer"
+    caption: "After a click on a citation of that answer, the reader jumps to page 14, the intro of section 3.3, and highlights the paragraph. The addition rule itself is on page 15, below. Shot about 600 ms after the click, because the highlight fades."
+  - src: "/img/case3-5-ladder.png"
+    width: 1600
+    height: 860
+    alt: "Bar chart of hit at 5 and page recall at 5 for retrieval configurations R0 to R4"
+    caption: "The retrieval ladder on the 96-question test split of my eval on two Vietnamese textbooks, not on the OpenStax demo book: hit@5 and page recall@5 for each configuration, from my eval metrics files. R4 ranks the same as R3 on these two metrics."
+credit:
+  text: "Pages from Introductory Statistics (1st ed.) by Barbara Illowsky, Susan Dean et al., OpenStax, © 2018 Rice University. Changes: one chapter extracted, pages rendered and OCR-processed, shown in the app with highlights. Source:"
+  link: "openstax.org/books/introductory-statistics"
+  href: "https://openstax.org/books/introductory-statistics/pages/1-introduction"
+  license: "CC BY 4.0"
+  licenseHref: "https://creativecommons.org/licenses/by/4.0/"
+results:
+  lead: "Retrieval ladder on the test split of my eval: 96 questions over two Vietnamese school textbooks (not the OpenStax book in the screenshots). Each row adds one change to the one above."
+  table:
+    head:
+      - "Configuration"
+      - "hit@5"
+      - "page recall@5"
+    rows:
+      - - "R0: fixed-size chunks, dense search only"
+        - "0.708"
+        - "0.657"
+      - - "R1: + BM25 hybrid"
+        - "0.760"
+        - "0.702"
+      - - "R2: + hierarchical chunks"
+        - "0.844"
+        - "0.781"
+      - - "R3: + reranker (Qwen3-Reranker-0.6B)"
+        - "0.969"
+        - "0.901"
+      - - "R4: + context expansion"
+        - "0.969"
+        - "0.901"
+  basis:
+  - "hit@5 is the share of questions with a gold page in the top 5; page recall@5 is the share of gold pages found. On the whole eval set (160 questions) hit@5 goes from 0.7125 for R0 to 0.94375 for R3. I wrote the eval, and it covers two Vietnamese books only; the ladder was not measured on the OpenStax demo book."
+  - "The screenshots are a local run, not production, on one chapter (24 pages) of OpenStax Introductory Statistics. The answers came from Gemini (gemini-3.5-flash-lite). Retrieval ran in the text-only configuration, because the production default adds a page channel that needs a 17 GB vision-language model that did not fit on the shared GPU, so answers may differ from production. LLM profile and document summary generation were off during ingestion, and the table of contents is hidden in the shots because it came out noisy. Only a demo user and a demo course were used, and I asked 2 questions."
+  - "In an earlier Gemini run, 96% of citations pointed to a passage the agent had retrieved, but page precision was only 0.434 and page recall 0.668. On a 2,904-query exercise-lookup eval, 22.7% of trap queries still returned a match."
+mine:
+  - "Sole engineer on the retrieval engine and the tutor app, both personal projects, and on the exercise-lookup tool at Techainer. Open PRs are not claimed. I set the design and specs, write the evals and tests, and review; AI coding agents did much of the implementation."
+  - "The tutor was piloted at schools in northern Vietnam. That is my own statement, with no usage figures. Whether the exercise-lookup tool is in production use is unconfirmed."
+cta: "Questions about the retrieval engine or the evals are welcome."

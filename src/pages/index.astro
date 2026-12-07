@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE, upworkOn } from '../config';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={`${SITE.name} | ${SITE.title}`} description={SITE.description} path="/" person>
+  <h1 class="sr">{SITE.name}, AI engineer</h1>
+  <div class="intro">
+    <p>Hi, I'm Phuc, an AI engineer. At <strong>Techainer</strong> I build LLM agents, retrieval and document pipelines mostly for a Vietnamese education platform. On my own I build and test agents, like the spreadsheet analyst below.</p>
+    <p>You can reach me on {upworkOn && <><a href={SITE.upwork}>Upwork</a> or </>}<a href={SITE.github}>GitHub</a>.</p>
+  </div>
+
+  <h2 class="sec" id="work">Work</h2>
+  {cases.map((c, i) => (
+    <div class="row">
+      <a href={`/work/${c.id}/`}><img src={c.data.cover.src} width={c.data.cover.width} height={c.data.cover.height} alt={c.data.cover.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" /></a>
+      <div>
+        <h3><a href={`/work/${c.id}/`}>{c.data.rowTitle ?? c.data.title}</a></h3>
+        <p>{c.data.row.summary}</p>
+        <dl class="facts">
+          <dt>Project</dt><dd>{c.data.row.project}</dd>
+          <dt>My part</dt><dd>{c.data.row.part}</dd>
+          <dt>Measured</dt><dd>{c.data.row.measured}</dd>
+        </dl>
+        <a class="more" href={`/work/${c.id}/`}>Read the case &rarr;</a>
+      </div>
+    </div>
+  ))}
+</Base>

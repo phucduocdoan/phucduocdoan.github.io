@@ -1,0 +1,75 @@
+order: 1
+short: "AI data analyst"
+title: "An AI data analyst whose numbers you can check"
+rowTitle: "AI data analyst: answers from your spreadsheets that you can check"
+description: "A chat agent that answers questions over CSV and Excel files with numbers computed by pandas code it runs and fixes. 17 of 19 right in a small Gemini re-run."
+row:
+  summary: "Ask a folder of CSV and Excel files a question. The agent finds the right table, writes pandas, runs it and fixes its own errors, so the number comes from code you can open."
+  project: "Personal project"
+  part: "All of it, sole author."
+  measured: "17 of 19 right on a 19-question benchmark I wrote over public financial statements."
+sub: "Ask a question over a folder of CSV and Excel files. The agent finds the right table, writes pandas, runs it and fixes its own errors, so the number in the answer comes from code you can open."
+spec:
+  type: "Personal project, sole author"
+  stack: "Python, LangGraph, FastAPI, pandas"
+  measured: "17 of 19 on a benchmark I wrote"
+  status: "Code on GitHub, not in production"
+repo: "https://github.com/phucduocdoan/tabular-analyst-agent"
+cover:
+  src: "/img/case1-cover.png"
+  width: 1600
+  height: 1000
+  alt: "Data analyst app window: table of units per region, a chart drawn from it and the badge checking the numbers"
+  caption: "The real app window, local run with Gemini 3.8 Flash on a 60-row synthetic sales CSV. The chart is drawn by the app from the table, and the badge checks each number against the pandas output. Screenshots on this page are captures of that run, with nothing painted on."
+og: "/og/ai-data-analyst.png"
+video:
+  src: "/media/case1-demo.mp4"
+  poster: "/media/case1-poster.png"
+  width: 1440
+  height: 900
+  caption: "One real run with Gemini 3.8 Flash on a synthetic sales file. Only the waits for the model are cut; uncut, the first answer took 76 s and the second 16 s."
+problem: "Spreadsheet questions break plain RAG. The answer is a calculation, not a passage, and the right table first has to be found among files with similar columns. Pick the wrong table, or let the model do the arithmetic, and you get a confident wrong number."
+built:
+  - "Each file is profiled and described by an LLM, then indexed with keyword and vector search, so the agent can find the right table among many similar ones."
+  - "A LangGraph flow plans the question, retrieves tables and checks they cover it before any code runs."
+  - "The model writes pandas, runs it in a separate process, reads the traceback and retries. The answer streams back with the code and output of every step."
+  - "Click a number in the answer and the app highlights it in the pandas output. A badge checks every number in the answer against that output."
+figures:
+  - src: "/img/case1-2-highlight.png"
+    width: 1600
+    height: 1000
+    alt: "One agent step opened, showing pandas code and its output with a value highlighted"
+    caption: "One agent step opened: the pandas code and its output. Clicking 126 in the answer highlights the same value in the output. The retry after a failed run is not in these screenshots."
+  - src: "/img/case1-3-preview.png"
+    width: 1600
+    height: 1000
+    alt: "File preview panel with rows and column types"
+    caption: "File preview panel, opened from the file chip: the CSV's rows with each column's type, here sorted by the region header."
+  - src: "/img/case1-4-summary.png"
+    width: 1600
+    height: 1000
+    alt: "Summary card after upload with row counts, column types and suggested questions"
+    caption: "After upload, a summary card shows rows, columns, missing values, file size and each column's type. The suggested questions are built from the file's columns."
+results:
+  lead: "19 questions I wrote over public financial statements of five Vietnamese listed companies. Gemini 3.8 Flash re-run on 30 Nov 2026, one run per set. Qwen3-4B is a small local model."
+  table:
+    head:
+      - "Set"
+      - "Gemini: right"
+      - "Gemini: right table"
+      - "Qwen3-4B: right"
+    rows:
+      - - "Hard"
+        - "9 of 9"
+        - "all"
+        - "1 of 9"
+      - - "Complex"
+        - "8 of 10"
+        - "all"
+        - "1 of 10"
+  basis:
+  - "I wrote the 19 questions myself, so this is a sanity check on a small benchmark, not a claim about real-world accuracy or production use. The Qwen3-4B column is the same questions with a small local model as the solver."
+  - "The two misses have the right digits, but with thousands separators that the scorer misreads."
+mine:
+  - "All of it: agent, retrieval, solver, eval harness, streaming API, CLI and UI. I write the specs, tests and evals and review every change. AI coding agents do much of the typing."
+cta: "Questions about the agent or the benchmark are welcome."

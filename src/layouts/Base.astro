@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { SITE, upworkOn } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // e.g. "/about/"
+  nav?: 'about';
+  og?: string;
+  ogAlt?: string;
+  type?: 'website' | 'article';
+  person?: boolean; // add Person JSON-LD
+  noindex?: boolean;
+}
+const { title, description, path, nav, og = SITE.defaultOg, ogAlt, type = 'website', person = false, noindex = false } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+const ogUrl = new URL(og, SITE.url).href;
+const sameAs = [SITE.github, ...(upworkOn ? [SITE.upwork] : [])];
+const jsonLd = person
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: SITE.name,
+      jobTitle: 'AI engineer',
+      url: SITE.url,
+      sameAs,
+    }
+  : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {ogAlt && <meta property="og:image:alt" content={ogAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <header class="site">
+        <a class="brand" href="/">{SITE.name}</a>
+        <nav aria-label="Main">
+          <a href="/#work">Work</a>
+          <a href="/about/" aria-current={nav === 'about' ? 'page' : undefined}>About</a>
+          <a href={SITE.github}>GitHub</a>
+          {upworkOn && <a class="btn" href={SITE.upwork}>Hire me on Upwork</a>}
+        </nav>
+      </header>
+      <main id="main"><slot /></main>
+      <footer class="site">
+        {SITE.name} &middot; {SITE.location} &middot; <a href={SITE.github}>GitHub</a>
+      </footer>
+    </div>
+  </body>
+</html>

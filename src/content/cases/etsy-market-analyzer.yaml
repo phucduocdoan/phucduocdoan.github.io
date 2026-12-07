@@ -1,0 +1,71 @@
+order: 4
+short: "Etsy market analyzer"
+title: "Finding low-competition Etsy niches from market data"
+rowTitle: "Etsy market analyzer: low-competition niches from market data"
+description: "A tool for a small sales team looking for low-competition Etsy niches: it tracks listings daily, and from April to June 2026 it scored each niche in a dashboard with its top products. 278 logged market runs, Jul to Dec 2026."
+row:
+  summary: "Find Etsy niches worth selling in. A daily crawl tracks listings and their views, favorites and stock. Trend and keyword jobs ran Apr to Jun 2026: one labeled trends with an LLM, the other scored each niche into a dashboard."
+  project: "Built for a small sales team"
+  part: "All of it, sole author."
+  measured: "278 market-crawl runs in the log between 20 Jul and 6 Dec 2026; 739,413 listings with daily snapshots."
+sub: "A small sales team wanted low-competition Etsy niches without browsing search results one keyword at a time. The tool tracks new and trending listings every day, and from Apr to Jun 2026 it scored each niche into a dashboard with its top products."
+spec:
+  type: "Built for a small sales team, sole author"
+  stack: "Python, FastAPI, SQLite, Supabase, Playwright, Azure OpenAI, cron"
+  measured: "278 logged market runs; 7.8M daily snapshot rows"
+  status: "Market crawl still scheduled on my machine; trend and keyword jobs are not scheduled now. How the team used it is not in the files."
+cover:
+  src: "/img/etsy-cover.png"
+  width: 1600
+  height: 1000
+  alt: "Etsy Market Intelligence Dashboard: niche table with supply, views, engagement, speed and Gap Score"
+  caption: "The generated dashboard from the 5 May 2026 run: 3,322 niches, 91 of them tracked. Gap Score is the 0 to 100 niche score; the colored cells are the app's own green, yellow and red bands. The generated page is Vietnamese; for this page I translated its labels into English in a copy of the HTML. Numbers, niche names, shop names and product titles are unchanged. Real output otherwise, nothing painted on."
+og: "/og/etsy-market-analyzer.png"
+problem: "A small sales team needed to find low-competition Etsy niches, and doing it by hand means browsing search results and social trends one keyword at a time, and the Etsy API caps how many calls a key can make per day and per second."
+built:
+  - "A daily market job collects newly created and trending listings, then refreshes views, favorites and stock for the ones it already tracks."
+  - "A trend job crawled trending topics with Playwright and had Azure OpenAI label each one (ready now, idea, human, sensitive, spam). Labeled trends became new niches to scan."
+  - "A keyword job searched Etsy for each waiting niche and scored it from engagement ratio, sample size and market size. A DB adapter switches between SQLite, Supabase and a dual mode that writes both."
+  - "The dashboard is a static HTML page: a sortable niche table with filters, and a page per niche with its top products, price, views, speed, favorites and an estimated sold count. The sold count is an estimate: the larger of the stock drop and a views and favorites formula."
+figures:
+  - src: "/img/etsy-pipeline.png"
+    width: 1600
+    height: 1010
+    alt: "Diagram of the market, trend and keyword jobs, the safety layer and the storage and output"
+    caption: "How the market, trend and keyword jobs feed the database and the dashboard. Drawn from the code and the cron setup script; today only the market job is scheduled."
+  - src: "/img/etsy-detail.png"
+    width: 1600
+    height: 1000
+    alt: "Niche detail page with products, price, views, speed, favorites and sold estimates"
+    caption: "A niche page from the same run: products with price, views, views per day, favorites, sold in 24 hours and total sold (both estimates). The product images load from Etsy. Labels translated into English, as on the first image."
+  - src: "/img/etsy-scores.png"
+    width: 1600
+    height: 1000
+    alt: "Dashboard table scrolled down and filtered to an opportunity score of 30 or more"
+    caption: "The same dashboard with the table scrolled and filtered to an opportunity score of 30 or more. Labels translated into English."
+results:
+  table:
+    head:
+      - "What the files show"
+      - "Number"
+    rows:
+      - - "Listings in the local database"
+        - "1,194,509"
+      - - "Listings with daily snapshots (13 Oct to 11 Nov 2026)"
+        - "739,413; 7,818,773 snapshot rows"
+      - - "Niches in the database"
+        - "5,301 (89 tracking, 4,713 rejected, 499 pending)"
+      - - "Niches in the peak dashboard (5 May 2026)"
+        - "3,322 (91 tracking)"
+      - - "Market-crawl runs in the log"
+        - "278, 20 Jul to 6 Dec 2026"
+      - - "Keyword analyses completed in the log"
+        - "2,562 over 18 sweeps, 22 Apr to 22 Jun 2026"
+      - - "Dashboard files generated"
+        - "139, 20 Apr to 22 Jun 2026"
+  basis:
+    - "These are counts from my own local database, logs and generated files, read in December 2026. They show what the system collected, not that the scores predict sales: I did not check Gap Score or the sold estimate against real sales."
+    - "Not every run finished: some metric refreshes were abandoned or failed (24 and 28 Nov 2026), and the last logged run ended with an error. The niche count per dashboard file also drops, from 3,322 on 5 May to 326 from 31 May on, and I have not explained why."
+mine:
+  - "I built all of it alone."
+cta: "Questions about the pipeline or the dashboard are welcome."

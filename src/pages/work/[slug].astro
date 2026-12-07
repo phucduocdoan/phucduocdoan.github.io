@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ResultsTable from '../../components/ResultsTable.astro';
+import { SITE, upworkOn } from '../../config';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  return cases.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const spec = [
+  ['Type', d.spec.type],
+  ['Stack', d.spec.stack],
+  ['Measured', d.spec.measured],
+  ['Status', d.spec.status],
+];
+const gallery = d.figures;
+---
+<Base
+  title={`${d.title} | ${SITE.name}`}
+  description={d.description}
+  path={`/work/${entry.id}/`}
+  og={d.og}
+  ogAlt={d.cover.alt}
+  type="article"
+>
+  <article class="case">
+    <p class="crumb"><a href="/#work">Work</a> / {d.short}</p>
+    <h1>{d.title}</h1>
+    <p class="sub">{d.sub}</p>
+    <dl class="spec">{spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+
+    {d.results.table && d.results.lead && (
+      <>
+        <h2>{d.results.heading ?? "Benchmark"}</h2>
+        <p>{d.results.lead}</p>
+        <ResultsTable table={d.results.table} />
+      </>
+    )}
+
+    {d.video ? (
+      <figure>
+        <video controls playsinline preload="none" poster={d.video.poster} width={d.video.width} height={d.video.height}>
+          <source src={d.video.src} type="video/mp4" />
+        </video>
+        <figcaption>{d.video.caption}</figcaption>
+      </figure>
+    ) : (
+      <figure>
+        <img src={d.cover.src} width={d.cover.width} height={d.cover.height} alt={d.cover.alt} decoding="async" />
+        <figcaption>{d.cover.caption}</figcaption>
+      </figure>
+    )}
+
+    <h2>The problem</h2>
+    <p>{d.problem}</p>
+
+    <h2>How it works</h2>
+    <ol>{d.built.map((t) => <li>{t}</li>)}</ol>
+
+    {gallery.map((f) => (
+      <figure>
+        <a href={f.src}><img src={f.src} width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" /></a>
+        <figcaption>{f.caption}</figcaption>
+      </figure>
+    ))}
+
+    {d.credit && <p class="credit">{d.credit.text} <a href={d.credit.href}>{d.credit.link}</a>, licensed <a href={d.credit.licenseHref}>{d.credit.license}</a>.</p>}
+
+    <h2>Results</h2>
+    {d.results.table && !d.results.lead && <ResultsTable table={d.results.table} />}
+    {d.results.basis.map((p) => <p>{p}</p>)}
+
+    <h2>My part</h2>
+    {d.mine.map((p) => <p>{p}</p>)}
+
+    <p class="cta">
+      {d.cta}{' '}
+      {d.repo
+        ? <>The code is <a href={d.repo}>on GitHub</a>, and you can reach me there.</>
+        : upworkOn ? <>Message me on <a href={SITE.upwork}>Upwork</a> or find me on <a href={SITE.github}>GitHub</a>.</> : <>You can reach me on <a href={SITE.github}>GitHub</a>.</>}
+    </p>
+  </article>
+</Base>

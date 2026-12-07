@@ -1,0 +1,12 @@
+---
+interface Props {
+  table: { head: string[]; rows: string[][] };
+}
+const { table } = Astro.props;
+---
+<div class="tablewrap">
+  <table>
+    <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{table.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+  </table>
+</div>

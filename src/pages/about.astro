@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, upworkOn } from '../config';
+
+// Facts below come from the CV (content/cv/cv.tex in the private workspace).
+const jobs = [
+  {
+    name: 'Techainer',
+    role: 'AI Engineer',
+    dates: 'Dec 2025 \u2013 present',
+    text: 'LLM agents, retrieval and document AI mostly for a Vietnamese education platform. Team projects; each case says which part is mine.',
+    items: [
+      'AI assistant for school staff: built the Python agent service and chat integration and hardened the Go MCP tool server. Every write needs explicit confirmation, a retried request never writes twice, tools follow the user\u2019s role, and no school can read another school\u2019s data.',
+      'AI tutor exercise lookup: fetches the exact exercise a student asks for from 21,000+ textbook questions instead of letting the LLM invent one. The right exercise ranks first for 89.6% and in the top 5 for 95.5% of 2,459 test queries.',
+      'Textbook digitization: OCR pipeline, figure upscaling, LLM quiz detection and an async job API that ran a 204-book, 20,706-page batch.',
+      'Also worked on eKYC fraud checks, Vietnamese ID-card OCR, AI slide generation for teachers and classroom voice control.',
+    ],
+  },
+  {
+    name: 'AI Laboratory, Hanoi University of Industry (HaUI)',
+    role: 'Research Intern',
+    dates: 'Feb 2025 \u2013 Dec 2025',
+    text: 'Prototyped automatic class attendance from classroom camera video (YOLO, ByteTrack, InsightFace, FAISS) and detection of student behavior such as hand raising and phone use (VideoMAE).',
+  },
+  {
+    name: 'IVNSec',
+    role: 'AI Intern',
+    dates: 'Feb 2025 \u2013 May 2025',
+    text: 'Researched password generation conditioned on website category (GAN, Transformer and GPT models), after classifying websites by content and analyzing password datasets.',
+  },
+];
+
+const skills = [
+  ['Languages', 'Python, Go, TypeScript, SQL'],
+  ['AI', 'AI agents, AI agent harness, MCP, RAG, LangGraph, LangChain, LiteLLM, PyTorch, ONNX, vLLM, Triton, OCR, computer vision, speech recognition, evaluation'],
+  ['Backend and data', 'FastAPI, PostgreSQL, pgvector, Redis, MinIO (S3), pandas, SSE, WebSocket, Docker, GitHub Actions'],
+  ['Frontend', 'Next.js, React'],
+  ['Spoken', 'Vietnamese (native), English (intermediate)'],
+];
+---
+<Base
+  title={`About | ${SITE.name}`}
+  description="AI engineer working on LLM agents, retrieval and document pipelines. Bio, experience, education and skills."
+  path="/about/"
+  nav="about"
+  person
+>
+  <div class="case">
+    <h1>About</h1>
+    <p class="sub">I'm Phuc, an AI engineer. I build AI systems end to end: the model or retrieval step, the service around it, and the evaluation that shows whether it works.</p>
+    <p>I have a degree in Artificial Intelligence and Data Science from Thuy Loi University and one year of production work at Techainer, after two research internships. I work in Python, Go and TypeScript.</p>
+
+    <section class="part"><h2>What I work on</h2><div>
+    <p>At Techainer I build LLM agents, retrieval and document pipelines, mostly for a Vietnamese education platform. On my own I build and test agents over tables and documents. The <a href="/#work">cases on the home page</a> show real runs of four projects.</p>
+    </div></section>
+
+    <section class="part"><h2>How I work</h2><div>
+    <p>I trust results measured on real data more than demos, and I design systems that refuse rather than guess: answers carry a citation or a computed number, and an assistant asks before it writes data.</p>
+    <p>I use AI coding agents to speed up implementation. I write the specs, review the code, and write the tests and evals.</p>
+    </div></section>
+
+    <section class="part"><h2>Experience</h2><div>
+    <dl class="exp">
+      {jobs.map((j) => (
+        <>
+          <dt>{j.name}<small>{j.role} &middot; <span class="nw">{j.dates}</span></small></dt>
+          <dd>
+            {j.text}
+            {j.items && <ul>{j.items.map((i) => <li>{i}</li>)}</ul>}
+          </dd>
+        </>
+      ))}
+    </dl>
+    </div></section>
+
+    <section class="part"><h2>Education</h2><div>
+    <dl class="exp">
+      <dt>Thuy Loi University<small><span class="nw">Sept 2021 &ndash; Sept 2025</span></small></dt>
+      <dd>BEng, Artificial Intelligence and Data Science</dd>
+    </dl>
+    </div></section>
+
+    <section class="part"><h2>Skills</h2><div>
+    <dl class="exp kv">
+      {skills.map(([k, v]) => (
+        <>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </>
+      ))}
+    </dl>
+    </div></section>
+
+    <section class="part"><h2>Contact</h2><div>
+    <p>You can reach me on {upworkOn && <><a href={SITE.upwork}>Upwork</a> or </>}<a href={SITE.github}>GitHub</a>. I'm in Viet Nam (GMT+7).</p>
+    </div></section>
+  </div>
+</Base>
+
+<style>
+  .exp dd ul { margin: 10px 0 0; padding-left: 1.2em; }
+  .exp dd li { margin-bottom: 8px; }
+  .nw { white-space: nowrap; }
+  .case > .part { max-width: none; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0 48px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .case .part > h2 { margin: 0; font-size: 19px; }
+  .part > div > :last-child { margin-bottom: 0; }
+  .part .exp { grid-template-columns: 1fr; gap: 0; margin: 0; }
+  .part .exp dt { margin-bottom: 4px; }
+  .part .exp.kv { grid-template-columns: 170px minmax(0, 1fr); gap: 0 24px; }
+  .part .exp.kv dt, .part .exp.kv dd { margin-bottom: 12px; }
+  .part .exp dd:last-child { margin-bottom: 0; }
+  @media (max-width: 900px) {
+    .case > .part { grid-template-columns: 1fr; gap: 10px; margin-top: 36px; }
+    .part .exp.kv { grid-template-columns: 1fr; }
+    .part .exp.kv dt { margin-bottom: 0; }
+  }
+</style>
