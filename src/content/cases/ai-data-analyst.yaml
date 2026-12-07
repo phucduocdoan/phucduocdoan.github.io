@@ -4,11 +4,11 @@ title: "An AI data analyst whose numbers you can check"
 rowTitle: "AI data analyst: answers from your spreadsheets that you can check"
 description: "A chat agent that answers questions over CSV and Excel files with numbers computed by pandas code it runs and fixes. 17 of 19 right in a small Gemini re-run."
 row:
-  summary: "Ask a folder of CSV and Excel files a question. The agent finds the right table, writes pandas, runs it and fixes its own errors, so the number comes from code you can open."
+  summary: "Ask your spreadsheets a question in plain language and get a number you can check. The agent finds the right file, computes the answer with code instead of guessing, and shows where each number came from."
   project: "Personal project"
   part: "All of it, sole author."
   measured: "17 of 19 right on a 19-question benchmark I wrote over public financial statements."
-sub: "Ask a question over a folder of CSV and Excel files. The agent finds the right table, writes pandas, runs it and fixes its own errors, so the number in the answer comes from code you can open."
+sub: "Ask a question in plain language over a folder of CSV and Excel files and get the number back, with the calculation behind it. No formulas to write, and a check flags any number in the answer that the calculation did not produce."
 spec:
   type: "Personal project, sole author"
   stack: "Python, LangGraph, FastAPI, pandas"
@@ -20,56 +20,48 @@ cover:
   width: 1600
   height: 1000
   alt: "Data analyst app window: table of units per region, a chart drawn from it and the badge checking the numbers"
-  caption: "The real app window, local run with Gemini 3.8 Flash on a 60-row synthetic sales CSV. The chart is drawn by the app from the table, and the badge checks each number against the pandas output. Screenshots on this page are captures of that run, with nothing painted on."
+  caption: "The real app on a sample sales file: the answer as a table, a chart drawn from it, and a badge showing how many of its numbers match the calculation."
 og: "/og/ai-data-analyst.png"
 video:
   src: "/media/case1-demo.mp4"
   poster: "/media/case1-poster.png"
   width: 1440
   height: 900
-  caption: "One real run with Gemini 3.8 Flash on a synthetic sales file. Only the waits for the model are cut; uncut, the first answer took 76 s and the second 16 s."
-problem: "Spreadsheet questions break plain RAG. The answer is a calculation, not a passage, and the right table first has to be found among files with similar columns. Pick the wrong table, or let the model do the arithmetic, and you get a confident wrong number."
+  caption: "One real run on a sample sales file. Idle waits, mostly for the model, are shortened; nothing else is edited."
+problem: "Sales and finance data usually sits in many spreadsheets, and each new question means finding the right file and writing formulas, or waiting for someone who can. A chatbot that does the arithmetic itself can give a confident wrong number, which is worse than no answer."
 built:
-  - "Each file is profiled and described by an LLM, then indexed with keyword and vector search, so the agent can find the right table among many similar ones."
-  - "A LangGraph flow plans the question, retrieves tables and checks they cover it before any code runs."
-  - "The model writes pandas, runs it in a separate process, reads the traceback and retries. The answer streams back with the code and output of every step."
-  - "Click a number in the answer and the app highlights it in the pandas output. A badge checks every number in the answer against that output."
+  - "Finds the right file on its own: each file is profiled and indexed. On the benchmark it picked the right table for all 19 questions, among 20 files with the same columns."
+  - "Calculates instead of guessing: the agent writes pandas code, runs it in a separate process and fixes its own errors before it answers."
+  - "Shows its work: each answer comes with the code and output behind it. Click a number in a result table to see where it came from; a badge flags numbers the output does not contain."
 figures:
   - src: "/img/case1-2-highlight.png"
     width: 1600
     height: 1000
     alt: "One agent step opened, showing pandas code and its output with a value highlighted"
-    caption: "One agent step opened: the pandas code and its output. Clicking 126 in the answer highlights the same value in the output. The retry after a failed run is not in these screenshots."
+    caption: "Where a number comes from: clicking 126 in the answer highlights it in the output of the code that computed it."
   - src: "/img/case1-3-preview.png"
     width: 1600
     height: 1000
     alt: "File preview panel with rows and column types"
-    caption: "File preview panel, opened from the file chip: the CSV's rows with each column's type, here sorted by the region header."
+    caption: "The uploaded file can be previewed and sorted without leaving the chat."
   - src: "/img/case1-4-summary.png"
     width: 1600
     height: 1000
     alt: "Summary card after upload with row counts, column types and suggested questions"
-    caption: "After upload, a summary card shows rows, columns, missing values, file size and each column's type. The suggested questions are built from the file's columns."
+    caption: "After upload: a quick health check of the file and suggested questions based on its columns."
 results:
-  lead: "19 questions I wrote over public financial statements of five Vietnamese listed companies. Gemini 3.8 Flash re-run on 30 Nov 2026, one run per set. Qwen3-4B is a small local model."
+  lead: "19 questions I wrote over the public financial statements of five Vietnamese listed companies, run with Gemini 3.8 Flash on 30 Nov 2026."
   table:
     head:
       - "Set"
-      - "Gemini: right"
-      - "Gemini: right table"
-      - "Qwen3-4B: right"
+      - "Right answers"
     rows:
       - - "Hard"
         - "9 of 9"
-        - "all"
-        - "1 of 9"
       - - "Complex"
         - "8 of 10"
-        - "all"
-        - "1 of 10"
   basis:
-  - "I wrote the 19 questions myself, so this is a sanity check on a small benchmark, not a claim about real-world accuracy or production use. The Qwen3-4B column is the same questions with a small local model as the solver."
-  - "The two misses have the right digits, but with thousands separators that the scorer misreads."
+  - "A small benchmark I wrote myself, so a sanity check rather than a production accuracy figure. Both misses had the right digits; the scorer misread the thousands separators."
 mine:
-  - "All of it: agent, retrieval, solver, eval harness, streaming API, CLI and UI. I write the specs, tests and evals and review every change. AI coding agents do much of the typing."
+  - "All of it, sole author: the agent, retrieval, evaluation, API and UI. I write the specs, tests and evals; AI coding agents do much of the implementation."
 cta: "Questions about the agent or the benchmark are welcome."
