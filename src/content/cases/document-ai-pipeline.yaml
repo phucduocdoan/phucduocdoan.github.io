@@ -1,13 +1,13 @@
 order: 3
 short: "Textbook digitization"
-title: "Whole textbooks through OCR, figure upscaling and quiz drafts, one job per book"
-description: "A service that runs whole textbooks through OCR, figure upscaling and an optional quiz step for an education platform, and returns the cleaned figures per page; it ran a 204-book, 20,706-page batch. On 12 pages of an open physics book: 2.7% character error, 14 of 14 figures found."
+title: "Whole textbooks in, clean figures out, one job per book"
+description: "Hand a whole textbook to one service and get the cleaned figures back, page by page. It ran a 204-book, 20,706-page batch. On 12 pages of an open physics book: 2.7% character error, 14 of 14 figures found."
 row:
-  summary: "An education platform needs its textbooks online with clean figures. This service takes a whole book as one job, runs OCR, figure enhancement and an optional quiz step on every page, and returns the cleaned figures page by page; it ran a 204-book, 20,706-page batch."
+  summary: "An education platform needs whole textbooks online with clean figures. This service takes a book as one job and returns the cleaned figures page by page. It ran a 204-book, 20,706-page batch."
   project: "Techainer, team"
   part: "The API that runs books as jobs, with its docs and tests."
   measured: "On 12 pages of an English physics book: 2.7% character error, 14 of 14 figures, 37 s per cold job on a shared GPU."
-sub: "An education platform needs whole textbooks digitized, with clean figures. I built the API that runs a book through OCR, figure enhancement and an optional quiz step as one job, and returns the cleaned figures page by page."
+sub: "An education platform needs whole textbooks digitized, with clean figures. I built the API that takes a book as one job and returns the cleaned figures page by page."
 spec:
   type: "Team repository at Techainer"
   stack: "Python, FastAPI, OCR, vLLM, Docker"
@@ -18,35 +18,34 @@ cover:
   width: 1600
   height: 1000
   alt: "One textbook page with colored boxes around every block the OCR model returned, next to a table of those blocks and the API's JSON for the page"
-  caption: "One test page through the real service: every block DeepSeek-OCR returned, drawn with the model's own coordinates, next to the API's JSON for the same page. A viewer rendered from the output files, not the product UI. Pages from OpenStax College Physics (1st ed.), © Rice University, CC BY 4.0; boxes overlaid, pages cropped."
+  caption: "One test page through the real service: every block the OCR model returned, next to the API's JSON. A viewer rendered from output files, not the product UI. Pages: OpenStax College Physics, CC BY 4.0."
 og: "/og/document-ai-pipeline.png"
-problem: "A Vietnamese education platform needs thousands of textbook pages as clean text, sharp figures and quiz data. Model scripts that work on a few pages do not carry a batch of whole books: the platform needs one service it can hand a book to, follow, and read results from."
+problem: "A Vietnamese education platform needs thousands of textbook pages as clean text, sharp figures and quiz data. Scripts that work on a few pages do not carry whole books; the platform needs one service it can hand a book to, follow, and read results from."
 built:
-  - "One API for the platform: submit a book or a page list, follow its progress, read the figures per page range."
-  - "Three model stages sit behind it: DeepSeek-OCR served with vLLM, Real-ESRGAN image enhancement and an optional LLM quiz step. Detected figures are cropped and upscaled, and the API returns boxes and URLs."
-  - "Pages with figures that were already processed come back from a cache instead of running the models again. Enhanced figures are stored in S3-compatible storage and returned as links."
-  - "It ships with Docker deployment and ops scripts."
+  - "One place to hand over a book: submit a book or a page list, follow its progress, read the figures per page range."
+  - "Upscaled figures, no manual cropping: detected figures are cropped and upscaled, with an optional LLM quiz step; the API returns boxes and URLs."
+  - "Faster reruns: pages with figures already processed come back from a cache, and enhanced figures are stored as links in cloud storage."
 figures:
   - src: "/img/case5-2-markdown.png"
     width: 1600
     height: 1000
     alt: "Textbook page with its text and figure boxes next to the unedited markdown file the pipeline wrote for it"
-    caption: "Test page 1 next to the unedited markdown file the pipeline wrote: headings, paragraphs, LaTeX shown as text, and figures as image links that point at the crops."
+    caption: "Test page 1 next to the unedited markdown file the pipeline wrote, with figures as links to the crops."
   - src: "/img/case5-3-enhance.png"
     width: 1600
     height: 1000
     alt: "A drawing and a graph shown as the OCR crop, the Real-ESRGAN x2 result and a zoom of the same region in each"
-    caption: "A drawing (test page 9) and a graph (test page 5): the crop OCR returns, the Real-ESRGAN x2 result, and a zoom of the same region of each file."
+    caption: "A drawing and a graph: the crop OCR returns, the Real-ESRGAN x2 result, and a zoom of each."
   - src: "/img/case5-4-quiz.png"
     width: 1600
     height: 1000
     alt: "Textbook problems page with a quiz segment and two figure boxes next to the quiz items and hints generated for it"
-    caption: "Quiz step on one test page (15), with the segment and figure boxes next to the item and hints it produced; two more items come from test page 13, shown as text. This is the repo's quiz code with a Gemini model behind a local adapter; the product uses Azure OpenAI. The run was capped at 18 calls, so only 4 items came out, a partial sample, and I did not judge their quality."
+    caption: "The quiz step on one test page: the item and hints it produced beside the segment and figure boxes. A partial sample, quality not judged; run with a Gemini model, the product uses Azure OpenAI."
   - src: "/img/case5-5-pipeline.png"
     width: 1200
     height: 956
     alt: "Flow diagram of the ten-step job pipeline from submit to poll, with steps 2 to 9 inside one background job"
-    caption: "The job pipeline as the code runs it: ten steps from submit to poll, steps 2 to 9 inside one background job."
+    caption: "The ten steps a job goes through, from submit to poll."
 credit:
   text: "Pages from College Physics (1st ed.) by Paul Peter Urone, Roger Hinrichs et al., © Rice University, OpenStax. Changed: boxes overlaid, pages cropped, figures upscaled. Source:"
   link: "openstax.org/books/college-physics"
@@ -67,13 +66,10 @@ results:
         - "14 vs 14"
       - - "Cold job, 12 pages, mean of 3 runs"
         - "36.8 s (about 20 pages/min, shared GPU)"
-      - - "Cached rerun, the 9 pages with figures"
-        - "0.58 s"
   basis:
-    - "Ground truth is the PDF text layer, minus running headers and footers and words inside figures. The OCR side keeps text blocks only, without equations. So this measures prose, not equations, tables or reading order. One physics book and 12 pages is a small sample; per-page error runs from 0.0% to 7.8%."
-    - "One job at a time on a shared GPU, with the page source replaced by a local page server, so the times are indicative and not production throughput. Text-only pages are not cached: a cached rerun of all 12 pages took 13.2 s, and the 0.58 s is the 9 pages with figures."
-    - "The demo book is English, while the platform processes Vietnamese textbooks; OCR accuracy on those is not covered here."
+    - "Ground truth is the PDF text layer, so this measures prose only, not equations, tables or reading order. One physics book and 12 pages is a small sample."
+    - "One job at a time on a shared GPU with a local page server, so times are indicative, not production throughput. The demo book is English; OCR on the platform's Vietnamese textbooks is not covered."
 mine:
-  - "Team project at Techainer. I built the API service layer with its docs and tests, and the early OCR integration. The DeepSeek-OCR and Real-ESRGAN models are open-source, not mine."
-  - "Merged PR descriptions report a 204-book, 20,706-page batch run through it. I did not re-run that."
+  - "Team project at Techainer. I built the API service layer with its docs and tests, and the early OCR integration. DeepSeek-OCR and Real-ESRGAN are open-source, not mine."
+  - "The 204-book, 20,706-page batch is from merged PR descriptions; I did not re-run it."
 cta: "Questions about document pipelines are welcome."
