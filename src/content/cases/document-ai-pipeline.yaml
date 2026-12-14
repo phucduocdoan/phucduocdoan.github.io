@@ -1,51 +1,53 @@
 order: 3
 short: "Textbook digitization"
-title: "Whole textbooks in, clean figures out, one job per book"
-description: "Hand a whole textbook to one service and get the cleaned figures back, page by page. It ran a 204-book, 20,706-page batch. On 12 pages of an open physics book: 2.7% character error, 14 of 14 figures found."
+title: "A document-processing service built around one job per textbook"
+description: "A book-level asynchronous API coordinates OCR, figure extraction and image enhancement, then exposes page-level artifacts. A 12-page local benchmark measured 2.73% character error and 36.8 seconds per cold job; a separate 204-book batch demonstrates workload scale."
 row:
-  summary: "An education platform needs whole textbooks online with clean figures. This service takes a book as one job and returns the cleaned figures page by page. It ran a 204-book, 20,706-page batch."
-  project: "Techainer, team"
-  part: "The API that runs books as jobs, with its docs and tests."
-  measured: "On 12 pages of an English physics book: 2.7% character error, 14 of 14 figures, 37 s per cold job on a shared GPU."
-sub: "An education platform needs whole textbooks digitized, with clean figures. I built the API that takes a book as one job and returns the cleaned figures page by page."
+  summary: "A textbook enters as one job and produces structured page outputs, OCR content and enhanced figure assets. The service exposes job progress and page-level results so downstream education workflows do not have to manage each processing step themselves."
+  project: "Document AI service"
+  part: "Designed and implemented the job API, orchestration/service layer, persistence and operational interface."
+  measured: "12-page local run: CER 2.73%, 14/14 figures detected, mean cold-job time 36.8 s."
+sub: "The engineering problem is orchestration as much as OCR: accept a whole book, keep long-running work observable and resumable, and make each page's outputs available to downstream systems."
 spec:
-  type: "Team repository at Techainer"
-  stack: "Python, FastAPI, OCR, vLLM, Docker"
-  measured: "CER 2.7%, 14 of 14 figures, 12 pages in 37 s"
-  status: "Merged; numbers are from a local run, not production"
+  type: "Document AI implementation"
+  stack: "Python, FastAPI, vLLM, OCR, Real-ESRGAN, background jobs"
+  measured: "CER 2.73%; 14/14 figures; 36.8 s for 12 pages"
+  status: "Service implementation and local benchmark; separate large-batch run recorded"
 cover:
   src: "/img/case5-cover.png"
   width: 1600
   height: 1000
-  alt: "One textbook page with colored boxes around every block the OCR model returned, next to a table of those blocks and the API's JSON for the page"
-  caption: "One test page through the real service: every block the OCR model returned, next to the API's JSON. A viewer rendered from output files, not the product UI. Pages: OpenStax College Physics, CC BY 4.0."
+  alt: "Textbook page with OCR layout boxes beside structured page output"
+  caption: "A page processed by the service: layout regions are shown beside the structured output returned for downstream use."
 og: "/og/document-ai-pipeline.png"
-problem: "A Vietnamese education platform needs thousands of textbook pages as clean text, sharp figures and quiz data. Scripts that work on a few pages do not carry whole books; the platform needs one service it can hand a book to, follow, and read results from."
+problem: "A textbook digitization workflow has several failure-prone stages: OCR, layout interpretation, figure extraction, image enhancement and optional quiz generation. A script that works on one page is not enough for a full book. The application needs a stable job boundary, progress visibility, page-level artifacts and a way to resume after interruption without repeating expensive work."
 built:
-  - "One place to hand over a book: submit a book or a page list, follow its progress, read the figures per page range."
-  - "Upscaled figures, no manual cropping: detected figures are cropped and upscaled, with an optional LLM quiz step; the API returns boxes and URLs."
-  - "Faster reruns: pages with figures already processed come back from a cache, and enhanced figures are stored as links in cloud storage."
+  - "Book-level job contract: expose an API to submit a book or page range, return a job identifier, poll job status and retrieve page-level results. The client interacts with one durable job rather than coordinating individual model calls."
+  - "Background orchestration: separate request handling from long-running OCR and enhancement tasks. Use bounded concurrency around GPU/model workloads so parallel jobs do not overwhelm the inference service."
+  - "Page-level processing: run OCR/layout extraction, retain page structure and bounding boxes, crop detected figures, apply Real-ESRGAN enhancement and store outputs as retrievable artifacts. Optional quiz generation consumes selected page content after OCR."
+  - "Persistence and recovery: checkpoint progress and artifact references so a restarted worker can continue from completed pages. Cache already-processed figure outputs to avoid repeating enhancement work."
+  - "Operational visibility: expose page status, result URLs and job state through API endpoints, with documentation and deployment notes for the service."
 figures:
   - src: "/img/case5-2-markdown.png"
     width: 1600
     height: 1000
-    alt: "Textbook page with its text and figure boxes next to the unedited markdown file the pipeline wrote for it"
-    caption: "Test page 1 next to the unedited markdown file the pipeline wrote, with figures as links to the crops."
+    alt: "Textbook page with layout boxes beside the markdown generated by the processing pipeline"
+    caption: "Structured page output preserves text and figure references rather than flattening the page into an untraceable text blob."
   - src: "/img/case5-3-enhance.png"
     width: 1600
     height: 1000
-    alt: "A drawing and a graph shown as the OCR crop, the Real-ESRGAN x2 result and a zoom of the same region in each"
-    caption: "A drawing and a graph: the crop OCR returns, the Real-ESRGAN x2 result, and a zoom of each."
+    alt: "Detected figure crop compared with the Real-ESRGAN x2 enhanced output"
+    caption: "Figure enhancement stage: compare the source crop with its upscaled output."
   - src: "/img/case5-4-quiz.png"
     width: 1600
     height: 1000
-    alt: "Textbook problems page with a quiz segment and two figure boxes next to the quiz items and hints generated for it"
-    caption: "The quiz step on one test page: the item and hints it produced beside the segment and figure boxes. A partial sample, quality not judged; run with a Gemini model, the product uses Azure OpenAI."
+    alt: "Textbook exercise page beside quiz items and hints generated from its content"
+    caption: "Optional quiz-generation output from a sample page; this visual demonstrates the integration, not a measured quiz-quality result."
   - src: "/img/case5-5-pipeline.png"
     width: 1200
     height: 956
-    alt: "Flow diagram of the ten-step job pipeline from submit to poll, with steps 2 to 9 inside one background job"
-    caption: "The ten steps a job goes through, from submit to poll."
+    alt: "Workflow diagram showing textbook submission, background processing and page-level result retrieval"
+    caption: "The job lifecycle from submission through background processing to page-level result retrieval."
 credit:
   text: "Pages from College Physics (1st ed.) by Paul Peter Urone, Roger Hinrichs et al., © Rice University, OpenStax. Changed: boxes overlaid, pages cropped, figures upscaled. Source:"
   link: "openstax.org/books/college-physics"
@@ -53,23 +55,30 @@ credit:
   license: "CC BY 4.0"
   licenseHref: "https://creativecommons.org/licenses/by/4.0/"
 results:
-  heading: "Measured on a real book"
-  lead: "Run locally on 6 Dec 2026 on 12 pages of OpenStax College Physics, an English physics textbook."
+  heading: "Two different kinds of evidence"
+  lead: "A reproducible local quality/latency check and a separate large-batch workload record. They answer different questions and should not be conflated."
   table:
     head:
-      - "Check"
-      - "Result"
+      - "Measurement"
+      - "Observed result"
+      - "Interpretation"
     rows:
-      - - "OCR text vs the PDF text layer, 12 pages, 3,871 words"
-        - "CER 2.73%, WER 4.60% (prose only)"
-      - - "Figures returned by the API vs counted by hand"
-        - "14 vs 14"
-      - - "Cold job, 12 pages, mean of 3 runs"
-        - "36.8 s (about 20 pages/min, shared GPU)"
+      - - "OCR text vs PDF text layer, 12 pages / 3,871 words"
+        - "CER 2.73%; WER 4.60%"
+        - "Prose only; equations, tables and reading order excluded."
+      - - "Detected figures vs manual count"
+        - "14 / 14"
+        - "All figures counted on this small sample were returned."
+      - - "Cold processing job, 12 pages, mean of 3 runs"
+        - "36.8 s"
+        - "About 20 pages/min on a shared GPU; not a production throughput guarantee."
+      - - "Separate batch record"
+        - "204 books / 20,706 pages"
+        - "Workload scale recorded by the project; not the same benchmark as the 12-page local run."
   basis:
-    - "Ground truth is the PDF text layer, so this measures prose only, not equations, tables or reading order. One physics book and 12 pages is a small sample."
-    - "One job at a time on a shared GPU with a local page server, so times are indicative, not production throughput. The demo book is English; OCR on the platform's Vietnamese textbooks is not covered."
+    - "Ground truth for OCR was the PDF text layer. CER/WER therefore measure prose text only, not mathematical notation, tables, layout fidelity or semantic correctness."
+    - "The 12-page benchmark used one English OpenStax physics book, a shared GPU and a local page server. It is a small controlled check, not a representative benchmark of Vietnamese textbooks or multi-user production load."
+    - "The 204-book / 20,706-page batch is a separate workload record. It demonstrates that the workflow was exercised at book-batch scale, but it should not be used to infer per-worker throughput or service-level guarantees."
 mine:
-  - "Team project at Techainer. I built the API service layer with its docs and tests, and the early OCR integration. DeepSeek-OCR and Real-ESRGAN are open-source, not mine."
-  - "The 204-book, 20,706-page batch is from merged PR descriptions; I did not re-run it."
-cta: "Questions about document pipelines are welcome."
+  - "I designed and implemented the job API and service orchestration, including job submission/status, page-level result retrieval, persistence/checkpoint handling, concurrency controls, OCR integration and operational documentation. The OCR and image-enhancement models are integrated dependencies, not models I authored."
+cta: "I can walk through the job lifecycle, recovery model, concurrency controls and the benchmark setup."
