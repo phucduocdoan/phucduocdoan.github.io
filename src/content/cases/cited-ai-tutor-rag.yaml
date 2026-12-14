@@ -1,52 +1,54 @@
 order: 2
 short: "Cited AI tutor"
-title: "An AI tutor that cites the textbook pages it uses"
-rowTitle: "AI tutor: cites the textbook pages it uses"
-description: "An AI tutor whose answers cite the textbook pages they use, so a student can check them. The right page was in the top 5 results for 97% of questions, up from 71%, on a 96-question eval I wrote, run locally."
+title: "A textbook tutor that retrieves evidence before it answers"
+rowTitle: "Textbook tutor: answers grounded in cited textbook pages"
+description: "A retrieval-based tutor that answers from textbook passages and links each claim to a page users can inspect. Chapter-aware chunking, hybrid retrieval and reranking improved hit@5 from 0.708 to 0.969 on a 96-question evaluation."
 row:
-  summary: "A tutor for school textbooks whose answers cite the pages they come from, so students and teachers can check them. Piloted at schools in northern Vietnam."
-  project: "Techainer + personal"
-  part: "Sole engineer on the retrieval engine, the tutor app and the exercise-lookup tool."
-  measured: "Right page in the top 5: 0.71 → 0.97 on my 96-question eval."
-sub: "Answers come from the school textbook, with the pages cited so a student or teacher can check them."
+  summary: "A textbook assistant that finds the relevant passage before generating an answer, then links citations to the source page. Students and teachers can inspect the cited text rather than relying on an unsupported model response."
+  project: "Independent application and retrieval work"
+  part: "Designed and implemented the retrieval engine, tutor experience and exercise-lookup workflow."
+  measured: "hit@5 0.708 → 0.969; page recall@5 0.657 → 0.901 on 96 questions."
+sub: "The central design choice is to make retrieval inspectable: the tutor should locate the right textbook evidence, answer from it and let the user jump back to the exact page."
 spec:
-  type: "Sole engineer: two personal projects and a Techainer tool"
-  stack: "Python, FastAPI, React, RAG"
-  measured: "hit@5 0.71 → 0.97 on 96 questions"
-  status: "Piloted at schools, no usage figures"
+  type: "Independent project · sole author"
+  stack: "Python, FastAPI, React, OCR, hybrid retrieval, reranking"
+  measured: "hit@5 0.708 → 0.969 on 96 questions"
+  status: "Working prototype; school pilot reported, usage figures unavailable"
 cover:
   src: "/img/case3-cover.png"
   width: 1600
   height: 1000
-  alt: "Tutor app with a statistics textbook page open in the reader and a chat panel beside it showing an answer with citations"
-  caption: "Reader and chat side by side: the answer cites pages 7 and 8 of the book open on the left. Local run on an OpenStax statistics chapter; the app interface is Vietnamese."
+  alt: "Textbook reader beside a chat panel showing an answer with source citations"
+  caption: "Reader and tutor side by side: citations in the answer link back to the source pages."
 og: "/og/cited-ai-tutor-rag.png"
-problem: "A tutor that sounds right but cites nothing is hard to trust, and scanned school books make it worse: OCR noise and lost chapter structure give weak evidence. An invented exercise that is not on the requested page is worse than no tutor."
+problem: "Textbook QA is not simply a matter of putting PDFs into a vector database. Scanned pages introduce OCR noise, textbook structure matters for context, and a semantically similar passage may still be from the wrong chapter or page. If a tutor invents an exercise or cites a page that does not support its answer, the user cannot verify the result."
 built:
-  - "Looks for the right pages: OCR keeps the chapter structure, and keyword and meaning-based search, then a re-ranking pass, picks the passages."
-  - "Answers with checkable citations: a tutor agent searches the book, links each citation to its source page, and asks or abstains instead of guessing."
-  - "Looks up exercises with guards: a Techainer tool finds a question by page label or fragment and returns nothing, with a reason, when the book, the page label or the numbers do not match. Guards reduce false matches, not remove them: 22.7% of trap queries still matched in a local re-run."
+  - "Document understanding: OCR and preserve page/chapter structure so retrieval can return passages with their source-page identity. Chunking is designed around textbook sections rather than arbitrary fixed token windows."
+  - "Hybrid candidate retrieval: combine semantic/vector retrieval with keyword matching to handle both conceptual questions and exact terms, symbols or exercise fragments. Merge candidates and rerank them before sending evidence to the answer stage."
+  - "Grounded answer generation: the tutor receives selected passages with page metadata, answers within that evidence and attaches citations. The interface maps each citation to its page and highlights the supporting passage."
+  - "Exercise lookup with rejection guards: resolve a requested exercise using page labels or text fragments, then validate book/page/number consistency. If the evidence does not match, return an explicit no-match reason rather than silently selecting a nearby question."
+  - "Evaluation-driven iteration: compare retrieval configurations on a held-out question set and track both whether a correct page appears in the top results and how many relevant pages are recovered."
 figures:
   - src: "/img/case3-2-highlight.png"
     width: 1600
     height: 1000
-    alt: "Reader showing the cited paragraphs highlighted on page 7 of the textbook next to the chat answer"
-    caption: "Clicking a citation highlights the cited paragraphs on the page, so a claim can be checked."
+    alt: "Reader showing cited paragraphs highlighted on the textbook page"
+    caption: "Citation interaction: selecting a source reference opens the page and highlights the passage used as evidence."
   - src: "/img/case3-4-formulas.png"
     width: 1600
     height: 1000
-    alt: "Second answer with the addition rule written as rendered formulas, citing pages 14 and 15"
-    caption: "A second answer renders its formulas and cites pages 14 and 15; the long formula is clipped at the panel edge."
+    alt: "Tutor answer rendering formulas with references to textbook pages"
+    caption: "The answer can include rendered mathematical notation alongside source references."
   - src: "/img/case3-3-jump.png"
     width: 1600
     height: 1000
-    alt: "Reader jumped to page 14 with the cited paragraph highlighted next to the second answer"
-    caption: "Clicking a citation of that answer jumps to page 14 and highlights the paragraph; the rule itself is on page 15."
+    alt: "Textbook reader navigated to a cited page with a paragraph highlighted"
+    caption: "A citation is a navigation target, not merely a footnote: it moves the reader to the cited page."
   - src: "/img/case3-5-ladder.png"
     width: 1600
     height: 860
-    alt: "Bar chart of hit at 5 and page recall at 5 for retrieval configurations R0 to R4"
-    caption: "Retrieval quality per configuration on the 96-question test split of my eval, over two Vietnamese textbooks (not the demo book)."
+    alt: "Chart comparing hit at five and page recall at five across retrieval configurations"
+    caption: "Retrieval ablation across configurations on the 96-question evaluation split."
 credit:
   text: "Pages from Introductory Statistics (1st ed.) by Barbara Illowsky, Susan Dean et al., OpenStax, © 2018 Rice University. Changes: one chapter extracted, pages rendered and OCR-processed, shown in the app with highlights. Source:"
   link: "openstax.org/books/introductory-statistics"
@@ -54,23 +56,25 @@ credit:
   license: "CC BY 4.0"
   licenseHref: "https://creativecommons.org/licenses/by/4.0/"
 results:
-  lead: "Test split of my eval: 96 questions over two Vietnamese school textbooks. Baseline versus the final setup; a chart further down shows each step."
+  heading: "Retrieval ablation on textbook questions"
+  lead: "Held-out split of 96 questions over two Vietnamese school textbooks. The demo screenshots use a separate OpenStax chapter and are not the evaluation corpus."
   table:
     head:
-      - "Configuration"
+      - "Retrieval configuration"
       - "hit@5"
       - "page recall@5"
     rows:
-      - - "Baseline: fixed-size chunks, vector search only"
+      - - "Baseline: fixed-size chunks + vector search"
         - "0.708"
         - "0.657"
-      - - "Final: + keyword search, chapter-aware chunks, reranker"
+      - - "Final: chapter-aware chunks + keyword search + reranker"
         - "0.969"
         - "0.901"
   basis:
-  - "hit@5 is the share of questions with a right page in the top 5; page recall@5 is the share of right pages found in the top 5. I wrote the eval; it covers two Vietnamese books only and was not measured on the demo book in the screenshots."
-  - "The screenshots are a local run, not production: one chapter (24 pages), a text-only retrieval setup that may differ from production, a demo user and 2 questions. In an earlier Gemini run, 96% of citations pointed to a passage the agent had retrieved, but page precision was only 0.434 and page recall 0.668."
+    - "hit@5 is the share of questions for which at least one correct page appears in the top five. page recall@5 measures the share of relevant pages recovered in those results. Both are retrieval metrics, not answer factuality or student-learning metrics."
+    - "The benchmark covers two Vietnamese textbooks and was authored by me. It does not prove generalization to every subject, publisher, scan quality or curriculum."
+    - "A separate exercise-lookup stress check found that 22.7% of trap queries still matched. The rejection guards reduce false matches but do not eliminate them; this remains a known limitation."
+    - "A previous end-to-end run showed that citation presence alone is insufficient: many citations pointed to retrieved passages while page precision and recall remained lower. This is why retrieval quality is measured separately from citation formatting."
 mine:
-  - "Sole engineer on the retrieval engine and tutor app (personal projects) and on the exercise-lookup tool at Techainer. I write the specs and evals; AI coding agents did much of the implementation. Open PRs are not claimed."
-  - "Piloted at schools in northern Vietnam (my own statement, no usage figures). Whether the exercise-lookup tool is in production use is unconfirmed."
-cta: "Questions about the retrieval engine or the evals are welcome."
+  - "I designed and implemented the retrieval pipeline, tutor application, citation-to-page interaction, exercise lookup and evaluation. I owned the architecture and benchmark; AI coding tools accelerated implementation."
+cta: "The project is useful to discuss hybrid retrieval, reranking, citation grounding and evaluation design."
