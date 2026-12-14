@@ -2,14 +2,12 @@
 export const SITE = {
   url: 'https://phucduocdoan.github.io',
   name: 'Phuc Duoc Doan',
-  // Profile title from the Upwork pack.
-  title: 'AI Engineer: LLM Agents, RAG, Python',
+  title: 'AI Application Engineer | Document AI, RAG & Workflow Automation',
   description:
-    'AI engineer building LLM agents and RAG for tables and documents: computed numbers, cited answers, and assistants that confirm before they write data.',
+    'AI Application Engineer building document-processing workflows, retrieval-based assistants and practical AI integrations.',
   location: 'Viet Nam, GMT+7',
   github: 'https://github.com/phucduocdoan',
   // Upwork is hidden everywhere while this is empty.
-  // To turn it on, set it to the profile URL, e.g. 'https://www.upwork.com/freelancers/~...'.
   upwork: '',
   defaultOg: '/og/home.png',
 } as const;

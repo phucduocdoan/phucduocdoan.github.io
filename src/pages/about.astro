@@ -2,97 +2,103 @@
 import Base from '../layouts/Base.astro';
 import { SITE, upworkOn } from '../config';
 
-// Facts below come from the CV (content/cv/cv.tex in the private workspace).
 const jobs = [
   {
     name: 'Techainer',
     role: 'AI Engineer',
-    dates: 'Dec 2025 \u2013 present',
-    text: 'LLM agents, retrieval and document AI mostly for a Vietnamese education platform. Team projects; each case says which part is mine.',
+    dates: 'Dec 2025 – present',
+    text: 'Build and integrate AI application components for education and identity-verification workflows. Work across agent services, retrieval, document processing and backend integrations.',
     items: [
-      'AI assistant for school staff: built the Python agent service and chat integration and hardened the Go MCP tool server. Every write needs explicit confirmation, a retried request never writes twice, tools follow the user\u2019s role, and no school can read another school\u2019s data.',
-      'AI tutor exercise lookup: fetches the exact exercise a student asks for from 21,000+ textbook questions instead of letting the LLM invent one. The right exercise ranks first for 89.6% and in the top 5 for 95.5% of 2,459 test queries.',
-      'Textbook digitization: OCR pipeline, figure upscaling, LLM quiz detection and an async job API that ran a 204-book, 20,706-page batch.',
-      'Also worked on eKYC fraud checks, Vietnamese ID-card OCR, AI slide generation for teachers and classroom voice control.',
+      'AI assistant and MCP integration: contribute to the Python agent service, chat integration and Go-based MCP tools for the THS ecosystem. Work includes tool contracts, permission-aware access, confirmation flows for write actions and safer request handling.',
+      'Textbook and exercise retrieval: develop retrieval and lookup components that help students and teachers find relevant textbook passages or exact exercises instead of relying on unsupported model guesses.',
+      'Document digitization: build the API service layer that accepts book-level jobs, tracks processing and returns page-level outputs. Contributed API documentation, tests and early OCR integration; the wider pipeline is a team effort.',
+      'Other areas: contribute to eKYC/liveness and Vietnamese ID-card OCR work, alongside AI-assisted teaching and classroom workflows.',
     ],
   },
   {
     name: 'AI Laboratory, Hanoi University of Industry (HaUI)',
     role: 'Research Intern',
-    dates: 'Feb 2025 \u2013 Dec 2025',
-    text: 'Prototyped automatic class attendance from classroom camera video (YOLO, ByteTrack, InsightFace, FAISS) and detection of student behavior such as hand raising and phone use (VideoMAE).',
+    dates: 'Feb 2025 – Dec 2025',
+    text: 'Prototyped a classroom attendance workflow using computer vision: person detection and tracking, face recognition and identity matching. Also explored student-behavior recognition, including hand raising and phone use. Research prototype, not a production deployment.',
   },
   {
     name: 'IVNSec',
     role: 'AI Intern',
-    dates: 'Feb 2025 \u2013 May 2025',
-    text: 'Researched password generation conditioned on website category (GAN, Transformer and GPT models), after classifying websites by content and analyzing password datasets.',
+    dates: 'Feb 2025 – May 2025',
+    text: 'Worked on research around website-category-aware password generation, including website content classification and experiments with GAN, Transformer and GPT-based approaches.',
   },
 ];
 
 const skills = [
-  ['Languages', 'Python, Go, TypeScript, SQL'],
-  ['AI', 'AI agents, AI agent harness, MCP, RAG, LangGraph, LangChain, LiteLLM, PyTorch, ONNX, vLLM, Triton, OCR, computer vision, speech recognition, evaluation'],
-  ['Backend and data', 'FastAPI, PostgreSQL, pgvector, Redis, MinIO (S3), pandas, SSE, WebSocket, Docker, GitHub Actions'],
-  ['Frontend', 'Next.js, React'],
-  ['Spoken', 'Vietnamese (native), English (intermediate)'],
+  ['Programming', 'Python, Go, TypeScript, SQL'],
+  ['AI applications', 'LLM agents, RAG, MCP, OCR, document processing, computer vision, model evaluation'],
+  ['Backend and data', 'FastAPI, PostgreSQL, pgvector, Redis, pandas, REST APIs, SSE, WebSocket'],
+  ['Infrastructure and tools', 'Docker, vLLM, PyTorch, ONNX, Git, GitHub Actions'],
+  ['Languages', 'Vietnamese (native), English (intermediate)'],
 ];
 ---
 <Base
   title={`About | ${SITE.name}`}
-  description="AI engineer working on LLM agents, retrieval and document pipelines. Bio, experience, education and skills."
+  description="AI Application Engineer building practical AI workflows across document processing, retrieval and agent integrations."
   path="/about/"
   nav="about"
   person
 >
   <div class="case">
     <h1>About</h1>
-    <p class="sub">I'm Phuc, an AI engineer. I build AI systems end to end: the model or retrieval step, the service around it, and the evaluation that shows whether it works.</p>
-    <p>I have a degree in Artificial Intelligence and Data Science from Thuy Loi University and one year of production work at Techainer, after two research internships. I work in Python, Go and TypeScript.</p>
+    <p class="sub">I'm Phuc, an AI Application Engineer. I turn AI capabilities into useful software: document-processing workflows, retrieval-based assistants and agent integrations that connect models to real systems.</p>
+    <p>My work combines Python AI services with backend engineering, APIs, data stores and evaluation. I care about making outputs verifiable, keeping integrations predictable and being clear about what has actually been measured.</p>
 
-    <section class="part"><h2>What I work on</h2><div>
-    <p>At Techainer I build LLM agents, retrieval and document pipelines, mostly for a Vietnamese education platform. On my own I build and test agents over tables and documents. The <a href="/#work">cases on the home page</a> show real runs of four projects.</p>
+    <section class="part"><h2>What I can build</h2><div>
+      <ul>
+        <li><strong>Document AI:</strong> OCR, document extraction, page-level processing and asynchronous batch workflows.</li>
+        <li><strong>RAG and knowledge assistants:</strong> retrieval pipelines, cited answers and domain-specific question answering.</li>
+        <li><strong>AI agents and integrations:</strong> tool-using assistants, MCP integrations and human-confirmed business actions.</li>
+        <li><strong>AI backend services:</strong> APIs, evaluation pipelines and integrations with existing applications.</li>
+      </ul>
+      <p>See the <a href="/#work">selected case studies</a> for project scope, my contribution and the evidence behind each result.</p>
     </div></section>
 
     <section class="part"><h2>How I work</h2><div>
-    <p>I trust results measured on real data more than demos, and I design systems that refuse rather than guess: answers carry a citation or a computed number, and an assistant asks before it writes data.</p>
-    <p>I use AI coding agents to speed up implementation. I write the specs, review the code, and write the tests and evals.</p>
+      <p>I start with the workflow and the failure cases, then choose the simplest useful AI component. I prefer measurable evaluations, traceable answers and explicit boundaries over a demo that only looks convincing.</p>
+      <p>I use AI coding tools to accelerate implementation, while keeping responsibility for requirements, architecture decisions, code review, tests and evaluation.</p>
     </div></section>
 
     <section class="part"><h2>Experience</h2><div>
-    <dl class="exp">
-      {jobs.map((j) => (
-        <>
-          <dt>{j.name}<small>{j.role} &middot; <span class="nw">{j.dates}</span></small></dt>
-          <dd>
-            {j.text}
-            {j.items && <ul>{j.items.map((i) => <li>{i}</li>)}</ul>}
-          </dd>
-        </>
-      ))}
-    </dl>
+      <dl class="exp">
+        {jobs.map((j) => (
+          <>
+            <dt>{j.name}<small>{j.role} &middot; <span class="nw">{j.dates}</span></small></dt>
+            <dd>
+              {j.text}
+              {j.items && <ul>{j.items.map((i) => <li>{i}</li>)}</ul>}
+            </dd>
+          </>
+        ))}
+      </dl>
     </div></section>
 
     <section class="part"><h2>Education</h2><div>
-    <dl class="exp">
-      <dt>Thuy Loi University<small><span class="nw">Sept 2021 &ndash; Sept 2025</span></small></dt>
-      <dd>BEng, Artificial Intelligence and Data Science</dd>
-    </dl>
+      <dl class="exp">
+        <dt>Thuy Loi University<small><span class="nw">Sep 2021 – Sep 2025</span></small></dt>
+        <dd>B.Eng. in Artificial Intelligence and Data Science</dd>
+      </dl>
     </div></section>
 
-    <section class="part"><h2>Skills</h2><div>
-    <dl class="exp kv">
-      {skills.map(([k, v]) => (
-        <>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </>
-      ))}
-    </dl>
+    <section class="part"><h2>Technical skills</h2><div>
+      <dl class="exp kv">
+        {skills.map(([k, v]) => (
+          <>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </>
+        ))}
+      </dl>
     </div></section>
 
     <section class="part"><h2>Contact</h2><div>
-    <p>You can reach me on {upworkOn && <><a href={SITE.upwork}>Upwork</a> or </>}<a href={SITE.github}>GitHub</a>. I'm in Viet Nam (GMT+7).</p>
+      <p>For AI application, document-processing or workflow-automation projects, reach me through <a href={SITE.github}>GitHub</a>{upworkOn && <> or <a href={SITE.upwork}>Upwork</a></>}.</p>
+      <p>Based in Viet Nam (GMT+7).</p>
     </div></section>
   </div>
 </Base>
