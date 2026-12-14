@@ -1,26 +1,26 @@
 order: 3
-short: "Textbook digitization"
-title: "A document-processing service built around one job per textbook"
-description: "A book-level asynchronous API coordinates OCR, figure extraction and image enhancement, then exposes page-level artifacts. A 12-page local benchmark measured 2.73% character error and 36.8 seconds per cold job; a separate 204-book batch demonstrates workload scale."
+short: "Vietnamese textbook processing"
+title: "A document-processing service for large textbook workloads"
+description: "A book-level asynchronous service processes textbooks through OCR, figure extraction and image enhancement, then exposes structured page-level artifacts. A recorded batch run covered 204 books and 20,706 pages."
 row:
-  summary: "A textbook enters as one job and produces structured page outputs, OCR content and enhanced figure assets. The service exposes job progress and page-level results so downstream education workflows do not have to manage each processing step themselves."
+  summary: "Submit textbooks as jobs and receive structured page outputs, OCR content and enhanced figure assets. The service handles the long-running workflow so downstream education systems do not have to coordinate each processing stage themselves."
   project: "Document AI service"
   part: "Designed and implemented the job API, orchestration/service layer, persistence and operational interface."
-  measured: "12-page local run: CER 2.73%, 14/14 figures detected, mean cold-job time 36.8 s."
-sub: "The engineering problem is orchestration as much as OCR: accept a whole book, keep long-running work observable and resumable, and make each page's outputs available to downstream systems."
+  measured: "Recorded batch workload: 204 books / 20,706 pages."
+sub: "The engineering problem is orchestration as much as OCR: process complete Vietnamese textbooks, keep long-running work observable and resumable, and make each page's outputs available to downstream education workflows."
 spec:
   type: "Document AI implementation"
   stack: "Python, FastAPI, vLLM, OCR, Real-ESRGAN, background jobs"
-  measured: "CER 2.73%; 14/14 figures; 36.8 s for 12 pages"
-  status: "Service implementation and local benchmark; separate large-batch run recorded"
+  measured: "204 books / 20,706 pages in a recorded batch run"
+  status: "Service implementation exercised on a large textbook batch"
 cover:
   src: "/img/case5-cover.png"
   width: 1600
   height: 1000
   alt: "Textbook page with OCR layout boxes beside structured page output"
-  caption: "A page processed by the service: layout regions are shown beside the structured output returned for downstream use."
+  caption: "An example of the page-level structured output returned by the service."
 og: "/og/document-ai-pipeline.png"
-problem: "A textbook digitization workflow has several failure-prone stages: OCR, layout interpretation, figure extraction, image enhancement and optional quiz generation. A script that works on one page is not enough for a full book. The application needs a stable job boundary, progress visibility, page-level artifacts and a way to resume after interruption without repeating expensive work."
+problem: "A textbook digitization workflow has several failure-prone stages: OCR, layout interpretation, figure extraction, image enhancement and optional quiz generation. Processing a full textbook collection requires more than a script that works on one page: the application needs a stable job boundary, progress visibility, page-level artifacts and a way to resume after interruption without repeating expensive work."
 built:
   - "Book-level job contract: expose an API to submit a book or page range, return a job identifier, poll job status and retrieve page-level results. The client interacts with one durable job rather than coordinating individual model calls."
   - "Background orchestration: separate request handling from long-running OCR and enhancement tasks. Use bounded concurrency around GPU/model workloads so parallel jobs do not overwhelm the inference service."
@@ -55,30 +55,20 @@ credit:
   license: "CC BY 4.0"
   licenseHref: "https://creativecommons.org/licenses/by/4.0/"
 results:
-  heading: "Two different kinds of evidence"
-  lead: "A reproducible local quality/latency check and a separate large-batch workload record. They answer different questions and should not be conflated."
+  heading: "Workload evidence"
+  lead: "The most relevant evidence for this service is the textbook batch it was exercised on, not a small local OCR sample."
   table:
     head:
       - "Measurement"
-      - "Observed result"
+      - "Observed workload"
       - "Interpretation"
     rows:
-      - - "OCR text vs PDF text layer, 12 pages / 3,871 words"
-        - "CER 2.73%; WER 4.60%"
-        - "Prose only; equations, tables and reading order excluded."
-      - - "Detected figures vs manual count"
-        - "14 / 14"
-        - "All figures counted on this small sample were returned."
-      - - "Cold processing job, 12 pages, mean of 3 runs"
-        - "36.8 s"
-        - "About 20 pages/min on a shared GPU; not a production throughput guarantee."
-      - - "Separate batch record"
+      - - "Recorded textbook batch"
         - "204 books / 20,706 pages"
-        - "Workload scale recorded by the project; not the same benchmark as the 12-page local run."
+        - "A large-batch workload record from the service; this is not a throughput or service-level guarantee."
   basis:
-    - "Ground truth for OCR was the PDF text layer. CER/WER therefore measure prose text only, not mathematical notation, tables, layout fidelity or semantic correctness."
-    - "The 12-page benchmark used one English OpenStax physics book, a shared GPU and a local page server. It is a small controlled check, not a representative benchmark of Vietnamese textbooks or multi-user production load."
-    - "The 204-book / 20,706-page batch is a separate workload record. It demonstrates that the workflow was exercised at book-batch scale, but it should not be used to infer per-worker throughput or service-level guarantees."
+    - "The 204-book / 20,706-page figure is a separate batch workload record. It demonstrates that the workflow was exercised beyond a single-book example, but it should not be used to infer per-worker throughput, OCR accuracy or production-wide service guarantees."
+    - "The page screenshots on this case study are illustrative examples of intermediate and final artifacts. They are not presented as a representative benchmark of the full Vietnamese textbook batch."
 mine:
   - "I designed and implemented the job API and service orchestration, including job submission/status, page-level result retrieval, persistence/checkpoint handling, concurrency controls, OCR integration and operational documentation. The OCR and image-enhancement models are integrated dependencies, not models I authored."
-cta: "I can walk through the job lifecycle, recovery model, concurrency controls and the benchmark setup."
+cta: "I can walk through the job lifecycle, recovery model, concurrency controls and how the service handled the textbook batch."
