@@ -2,97 +2,115 @@
 import Base from '../layouts/Base.astro';
 import { SITE, upworkOn } from '../config';
 
-// Facts below come from the CV (content/cv/cv.tex in the private workspace).
 const jobs = [
   {
     name: 'Techainer',
     role: 'AI Engineer',
-    dates: 'Dec 2025 \u2013 present',
-    text: 'LLM agents, retrieval and document AI mostly for a Vietnamese education platform. Team projects; each case says which part is mine.',
+    dates: 'Dec 2025 – present',
+    text: 'Independently design and implement AI application and backend components across education technology, identity verification and document-processing workflows.',
     items: [
-      'AI assistant for school staff: built the Python agent service and chat integration and hardened the Go MCP tool server. Every write needs explicit confirmation, a retried request never writes twice, tools follow the user\u2019s role, and no school can read another school\u2019s data.',
-      'AI tutor exercise lookup: fetches the exact exercise a student asks for from 21,000+ textbook questions instead of letting the LLM invent one. The right exercise ranks first for 89.6% and in the top 5 for 95.5% of 2,459 test queries.',
-      'Textbook digitization: OCR pipeline, figure upscaling, LLM quiz detection and an async job API that ran a 204-book, 20,706-page batch.',
-      'Also worked on eKYC fraud checks, Vietnamese ID-card OCR, AI slide generation for teachers and classroom voice control.',
+      'AI agent platform: design and implement components across the Python agent service, Go MCP server and LMS integrations. Work includes tool interfaces, role- and screen-aware permissions, human confirmation for sensitive write actions, retrieval and workflow orchestration.',
+      'Document AI and OCR: design and implement the textbook-digitization service/API, asynchronous processing, page-level outputs and operational tooling. I owned the service/API implementation and its integration with the OCR and enhancement components.',
+      'Identity verification (eKYC): implement Myanmar NRC document-classification and OCR improvements, and evaluate moire/liveness models, including dataset quality, threshold selection and ONNX deployment checks.',
+      'Education workflows: design and implement retrieval and lookup capabilities for textbook content and exercises, and integrate AI assistants into teacher/student workflows.',
     ],
   },
   {
     name: 'AI Laboratory, Hanoi University of Industry (HaUI)',
     role: 'Research Intern',
-    dates: 'Feb 2025 \u2013 Dec 2025',
-    text: 'Prototyped automatic class attendance from classroom camera video (YOLO, ByteTrack, InsightFace, FAISS) and detection of student behavior such as hand raising and phone use (VideoMAE).',
+    dates: 'Feb 2025 – Dec 2025',
+    text: 'Prototyped a classroom attendance workflow using computer vision: person detection and tracking, face recognition and identity matching. Also explored student-behavior recognition, including hand raising and phone use. Research prototype, not a production deployment.',
   },
   {
     name: 'IVNSec',
     role: 'AI Intern',
-    dates: 'Feb 2025 \u2013 May 2025',
-    text: 'Researched password generation conditioned on website category (GAN, Transformer and GPT models), after classifying websites by content and analyzing password datasets.',
+    dates: 'Feb 2025 – May 2025',
+    text: 'Worked on research around website-category-aware password generation, including website content classification and experiments with GAN, Transformer and GPT-based approaches.',
   },
 ];
 
 const skills = [
-  ['Languages', 'Python, Go, TypeScript, SQL'],
-  ['AI', 'AI agents, AI agent harness, MCP, RAG, LangGraph, LangChain, LiteLLM, PyTorch, ONNX, vLLM, Triton, OCR, computer vision, speech recognition, evaluation'],
-  ['Backend and data', 'FastAPI, PostgreSQL, pgvector, Redis, MinIO (S3), pandas, SSE, WebSocket, Docker, GitHub Actions'],
-  ['Frontend', 'Next.js, React'],
-  ['Spoken', 'Vietnamese (native), English (intermediate)'],
+  ['Programming', 'Python, Go, TypeScript, SQL'],
+  ['AI applications', 'LLM agents, RAG, MCP, OCR, document processing, computer vision, model evaluation'],
+  ['Backend and data', 'FastAPI, PostgreSQL, pgvector, Redis, pandas, REST APIs, SSE, WebSocket'],
+  ['Infrastructure and tools', 'Docker, vLLM, PyTorch, ONNX, Git, GitHub Actions'],
+  ['Languages', 'Vietnamese (native), English (intermediate)'],
 ];
 ---
 <Base
   title={`About | ${SITE.name}`}
-  description="AI engineer working on LLM agents, retrieval and document pipelines. Bio, experience, education and skills."
+  description="AI Application Engineer building practical AI workflows across document processing, retrieval, identity verification and agent integrations."
   path="/about/"
   nav="about"
   person
 >
   <div class="case">
     <h1>About</h1>
-    <p class="sub">I'm Phuc, an AI engineer. I build AI systems end to end: the model or retrieval step, the service around it, and the evaluation that shows whether it works.</p>
-    <p>I have a degree in Artificial Intelligence and Data Science from Thuy Loi University and one year of production work at Techainer, after two research internships. I work in Python, Go and TypeScript.</p>
+    <p class="sub">I'm Phuc, an AI Application Engineer. I build practical AI systems that connect models to real workflows — from document processing and identity verification to retrieval-based assistants and agent integrations.</p>
+    <p>My work spans applied machine learning and backend engineering. I care about measurable system behavior: model quality, latency, throughput, reliability and the cost of completing a task.</p>
+
+    <section class="part"><h2>Selected engineering results</h2><div>
+      <ul>
+        <li><strong>eKYC — Myanmar NRC moire/liveness:</strong> evaluated a model trained on cleaned real-only data against held-out image sets. Compared with the earlier v1 checkpoint at its operating threshold, false rejects fell from 147 to 47 while recall stayed at 91.4%; compared with v6ep13, false rejects fell from 115 to 47 while recall changed from 91.9% to 91.4%. This is an offline evaluation on held-out images, not a production-wide KPI. <a href="https://github.com/Techainer/myanmar-idcard/pull/72" target="_blank" rel="noreferrer">PR #72 — evaluation and methodology</a>.</li>
+        <li><strong>Document-processing API — latency under concurrent reads:</strong> in an A/B benchmark with four concurrent clients, p99 latency for page/artifact reads decreased from 49.2 ms to 11.8 ms. During a four-page OCR job, health-check maximum latency decreased from 2,824 ms to 126 ms, with zero probes above 200 ms after the change. Each side was run once, so treat this as a measured benchmark rather than a broad throughput claim. <a href="https://github.com/Techainer/material_creator/pull/30" target="_blank" rel="noreferrer">PR #30 — benchmark setup and results</a>.</li>
+        <li><strong>School platform — database query performance:</strong> on a development dataset with 848k attendance records, an EXPLAIN ANALYZE benchmark for `find_at_risk_students` decreased from 4,344 ms to 972 ms (about 4.5× faster); buffer hits decreased from 1.24M to 0.40M. This measured the query on dev data, not end-to-end agent response time. <a href="https://github.com/Techainer/prj-ths-agent-platform/pull/122" target="_blank" rel="noreferrer">PR #122 — query plan and benchmark</a>.</li>
+        <li><strong>Agent efficiency — school-admin local-stack evaluation:</strong> for the evaluated school-admin scenarios, average prompt tokens per turn decreased from about 25.1k to 14.0k (about 44%), and model calls per turn decreased from about 2.32 to 1.60 (about 31%), while all evaluated runs passed on both versions. The evaluation used a local stack and seeded scenarios; it is not a production-wide usage metric. <a href="https://github.com/Techainer/prj-ths-agent-platform/pull/122" target="_blank" rel="noreferrer">PR #122 — evaluation methodology</a>.</li>
+        <li><strong>Textbook digitization:</strong> designed and implemented the asynchronous API/service layer, page-level result handling, persistence and operational tooling used in a 204-book processing batch. The batch is workload evidence, not a per-worker throughput claim. <a href="https://github.com/Techainer/material_creator/pull/25" target="_blank" rel="noreferrer">PR #25 — service scope and verification</a>.</li>
+      </ul>
+      <p><small>Metrics are shown with their evaluation context. Offline model evaluations, development-database benchmarks and local-stack measurements are distinguished from production-wide KPIs.</small></p>
+    </div></section>
 
     <section class="part"><h2>What I work on</h2><div>
-    <p>At Techainer I build LLM agents, retrieval and document pipelines, mostly for a Vietnamese education platform. On my own I build and test agents over tables and documents. The <a href="/#work">cases on the home page</a> show real runs of four projects.</p>
+      <ul>
+        <li><strong>Identity verification and eKYC:</strong> document-type classification, Myanmar NRC OCR, image-quality checks and moire/liveness detection. Includes evaluation-set design, threshold calibration, dataset cleanup and model export validation.</li>
+        <li><strong>Document AI:</strong> OCR and document extraction pipelines, asynchronous batch processing, page-level artifacts, API reliability and throughput tuning.</li>
+        <li><strong>AI agents and MCP:</strong> tool-using assistants, permission-aware tool access, workflow orchestration, human approval and integration with existing school systems.</li>
+        <li><strong>RAG and education AI:</strong> textbook/exercise retrieval, cited answers and domain-specific question answering.</li>
+        <li><strong>Computer vision:</strong> face recognition, detection and tracking prototypes for classroom workflows, alongside applied model experimentation.</li>
+      </ul>
+      <p>See the <a href="/#work">selected case studies</a> for more project context and implementation details.</p>
     </div></section>
 
     <section class="part"><h2>How I work</h2><div>
-    <p>I trust results measured on real data more than demos, and I design systems that refuse rather than guess: answers carry a citation or a computed number, and an assistant asks before it writes data.</p>
-    <p>I use AI coding agents to speed up implementation. I write the specs, review the code, and write the tests and evals.</p>
+      <p>I start from the user workflow and its failure modes, then choose the simplest useful AI component. I prefer benchmarks tied to realistic workloads, traceable outputs and explicit limitations over demo-only claims.</p>
+      <p>I use AI coding tools to accelerate implementation, while keeping responsibility for requirements, architecture decisions, code review, testing and evaluation.</p>
     </div></section>
 
     <section class="part"><h2>Experience</h2><div>
-    <dl class="exp">
-      {jobs.map((j) => (
-        <>
-          <dt>{j.name}<small>{j.role} &middot; <span class="nw">{j.dates}</span></small></dt>
-          <dd>
-            {j.text}
-            {j.items && <ul>{j.items.map((i) => <li>{i}</li>)}</ul>}
-          </dd>
-        </>
-      ))}
-    </dl>
+      <dl class="exp">
+        {jobs.map((j) => (
+          <>
+            <dt>{j.name}<small>{j.role} &middot; <span class="nw">{j.dates}</span></small></dt>
+            <dd>
+              {j.text}
+              {j.items && <ul>{j.items.map((i) => <li>{i}</li>)}</ul>}
+            </dd>
+          </>
+        ))}
+      </dl>
     </div></section>
 
     <section class="part"><h2>Education</h2><div>
-    <dl class="exp">
-      <dt>Thuy Loi University<small><span class="nw">Sept 2021 &ndash; Sept 2025</span></small></dt>
-      <dd>BEng, Artificial Intelligence and Data Science</dd>
-    </dl>
+      <dl class="exp">
+        <dt>Thuy Loi University<small><span class="nw">Sep 2021 – Sep 2025</span></small></dt>
+        <dd>B.Eng. in Artificial Intelligence and Data Science</dd>
+      </dl>
     </div></section>
 
-    <section class="part"><h2>Skills</h2><div>
-    <dl class="exp kv">
-      {skills.map(([k, v]) => (
-        <>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </>
-      ))}
-    </dl>
+    <section class="part"><h2>Technical skills</h2><div>
+      <dl class="exp kv">
+        {skills.map(([k, v]) => (
+          <>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </>
+        ))}
+      </dl>
     </div></section>
 
     <section class="part"><h2>Contact</h2><div>
-    <p>You can reach me on {upworkOn && <><a href={SITE.upwork}>Upwork</a> or </>}<a href={SITE.github}>GitHub</a>. I'm in Viet Nam (GMT+7).</p>
+      <p>For AI application, document-processing, identity-verification or workflow-automation projects, reach me through <a href={SITE.github}>GitHub</a>{upworkOn && <> or <a href={SITE.upwork}>Upwork</a></>}.</p>
+      <p>Based in Viet Nam (GMT+7).</p>
     </div></section>
   </div>
 </Base>

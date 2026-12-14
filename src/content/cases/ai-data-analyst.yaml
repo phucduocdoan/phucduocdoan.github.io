@@ -1,67 +1,79 @@
 order: 1
 short: "AI data analyst"
-title: "An AI data analyst whose numbers you can check"
-rowTitle: "AI data analyst: answers from your spreadsheets that you can check"
-description: "Ask your spreadsheets a question in plain language and get a number you can check. 17 of 19 right on a small benchmark I wrote."
+title: "An AI data analyst that can show how every number was produced"
+rowTitle: "Spreadsheet analyst: turn business questions into traceable calculations"
+description: "A spreadsheet analyst that discovers the relevant file, writes and executes Python to calculate an answer, and exposes the code and output for review. Evaluated on 19 questions across 20 similar-structure files."
 row:
-  summary: "Ask your spreadsheets a question in plain language and get a number you can check. The agent finds the right file, computes the answer with code instead of guessing, and shows where each number came from."
-  project: "Personal project"
-  part: "All of it, sole author."
-  measured: "17 of 19 right on a 19-question benchmark I wrote over public financial statements."
-sub: "Ask a question in plain language over a folder of CSV and Excel files and get the number back, with the calculation behind it. No formulas to write."
+  summary: "Turn a plain-language question into a reproducible calculation across a folder of CSV and Excel files. The agent selects the relevant data, executes Python instead of asking an LLM to do arithmetic, and exposes the evidence behind each result."
+  project: "Independent product prototype"
+  part: "Designed and implemented the application end to end."
+  measured: "19/19 correct file selections; 17/19 answers accepted on a 19-question benchmark."
+sub: "A finance or operations user should be able to ask a question about a folder of spreadsheets without writing formulas — and still be able to inspect exactly where the answer came from."
 spec:
-  type: "Personal project, sole author"
+  type: "Independent project · sole author"
   stack: "Python, LangGraph, FastAPI, pandas"
-  measured: "17 of 19 on a benchmark I wrote"
-  status: "Code on GitHub, not in production"
+  measured: "19/19 file retrieval; 17/19 answer checks"
+  status: "Working prototype; not deployed as a production service"
 repo: "https://github.com/phucduocdoan/tabular-analyst-agent"
 cover:
   src: "/img/case1-cover.png"
   width: 1600
   height: 1000
-  alt: "Data analyst app window: table of units per region, a chart drawn from it and the badge checking the numbers"
-  caption: "The real app on a sample sales file: the answer as a table, a chart drawn from it, and a badge showing how many of its numbers match the calculation."
+  alt: "Spreadsheet analyst app showing a calculated answer, chart and evidence status"
+  caption: "A real run over a sample sales file: the answer is presented as a table and chart, with a status indicating whether the displayed values match the execution output."
 og: "/og/ai-data-analyst.png"
 video:
   src: "/media/case1-demo.mp4"
   poster: "/media/case1-poster.png"
   width: 1440
   height: 900
-  caption: "One real run on a sample sales file. Idle waits, mostly for the model, are shortened (uncut, the first answer took 76 s); nothing else is edited."
-problem: "Sales and finance data usually sits in many spreadsheets, and each new question means finding the right file and writing formulas, or waiting for someone who can. A chatbot that does the arithmetic itself can give a confident wrong number, which is worse than no answer."
+  caption: "A real end-to-end run. Idle model waits are shortened; the first answer took 76 seconds in the uncut run."
+problem: "Business questions rarely arrive with a clean, preselected spreadsheet. The relevant data may be spread across similarly structured exports, and answering a question can require several joins, filters or aggregations. A conventional chatbot can explain a number convincingly while getting the arithmetic wrong. The useful product is therefore not just a chat interface: it must locate the right data, execute the calculation and make the result auditable."
 built:
-  - "Finds the right file on its own: each file is summarized and indexed. On the benchmark it picked the right table for all 19 questions, among 20 files with the same columns."
-  - "Calculates instead of guessing: the agent writes Python code and runs it in a separate process; when the code fails, it reads the error and tries again."
-  - "Shows its work: each answer comes with the code and output behind it. Click a number in a result table to see where it came from; a badge flags numbers the output does not contain."
+  - "Ingestion and file discovery: inspect uploaded CSV/XLSX files, infer their structure and create searchable summaries. At question time, retrieve the most relevant table rather than placing every file into the model context."
+  - "Plan-to-code execution: use an agent workflow to translate the question into a Python/pandas operation. Execute generated code in a separate process, capture stdout/errors and allow a bounded repair attempt when execution fails. The LLM proposes the operation; Python performs the arithmetic."
+  - "Evidence-linked answers: return the result together with the code and execution output. A user can inspect the calculation and trace a displayed value back to the output instead of trusting a free-form explanation."
+  - "Interactive review: provide file preview, column summaries, suggested questions and result tables/charts so users can verify the source data before relying on an answer."
 figures:
   - src: "/img/case1-2-highlight.png"
     width: 1600
     height: 1000
-    alt: "One agent step opened, showing pandas code and its output with a value highlighted"
-    caption: "Where a number comes from: clicking 126 in the answer highlights it in the output of the code that computed it."
+    alt: "Agent execution step with pandas code and output, highlighting the selected value"
+    caption: "Traceability: selecting a displayed value highlights the corresponding value in the Python execution output."
   - src: "/img/case1-3-preview.png"
     width: 1600
     height: 1000
-    alt: "File preview panel with rows and column types"
-    caption: "The uploaded file can be previewed and sorted without leaving the chat."
+    alt: "Spreadsheet preview showing rows and inferred column types"
+    caption: "Users can inspect the selected source file and its columns before interpreting the answer."
   - src: "/img/case1-4-summary.png"
     width: 1600
     height: 1000
-    alt: "Summary card after upload with row counts, column types and suggested questions"
-    caption: "After upload: a quick health check of the file and suggested questions based on its columns."
+    alt: "Uploaded file summary with row count, column types and suggested questions"
+    caption: "The ingestion step surfaces basic file structure and possible questions to help users understand what can be queried."
 results:
-  lead: "19 questions I wrote over the public financial statements of five Vietnamese listed companies, run once with Gemini 3.8 Flash on 30 Nov 2026."
+  heading: "Evaluation: retrieval first, arithmetic second"
+  lead: "A manually authored 19-question benchmark over public financial statements from five Vietnamese listed companies, run with Gemini 3.8 Flash on 30 Nov 2026. The folder contained 20 files with similar columns."
   table:
     head:
-      - "Set"
-      - "Right answers"
+      - "Evaluation dimension"
+      - "Result"
+      - "What it tells us"
     rows:
-      - - "Hard"
-        - "9 of 9"
-      - - "Complex"
-        - "8 of 10"
+      - - "Relevant file selected"
+        - "19/19"
+        - "The retrieval stage selected the intended table for every benchmark question."
+      - - "Answer accepted"
+        - "17/19"
+        - "Two answers contained the expected digits but were marked wrong by the scorer because of thousands-separator parsing."
+      - - "Hard questions"
+        - "9/9"
+        - "All questions in the hard subset were accepted."
+      - - "Complex questions"
+        - "8/10"
+        - "The remaining misses occurred in the complex subset."
   basis:
-  - "A small benchmark I wrote myself, so a sanity check rather than a production accuracy figure. Both misses had the right digits; the scorer misread the thousands separators."
+    - "This is a small, self-authored benchmark, not a production accuracy or customer outcome metric. The two rejected answers need a more robust numeric normalization/scoring rule before the score can be treated as a clean measure of answer correctness."
+    - "The benchmark demonstrates file selection and calculation behavior on the chosen financial statements. It does not establish performance on arbitrary workbooks, messy enterprise exports, concurrent users or very large files."
 mine:
-  - "All of it, sole author: the agent, retrieval, evaluation, API and UI. I write the specs, tests and evals; AI coding agents do much of the typing."
-cta: "Questions about the agent or the benchmark are welcome."
+  - "I designed and implemented the workflow, retrieval, execution sandbox, API, interface and benchmark. I used AI coding tools to accelerate implementation, while owning the system design, evaluation criteria and review."
+cta: "The repository contains the implementation; I can also walk through the agent execution and evaluation design."
