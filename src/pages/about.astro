@@ -7,12 +7,12 @@ const jobs = [
     name: 'Techainer',
     role: 'AI Engineer',
     dates: 'Dec 2025 – present',
-    text: 'Build AI application and backend components across education technology, identity verification and document-processing systems.',
+    text: 'Independently design and implement AI application and backend components across education technology, identity verification and document-processing workflows.',
     items: [
-      'AI agent platform: contribute to the Python agent service, Go MCP server and LMS integrations. Work includes tool interfaces, role- and screen-aware permissions, human confirmation for sensitive write actions, retrieval and workflow orchestration.',
-      'Document AI and OCR: build service/API components for textbook digitization, asynchronous processing, page-level outputs and operational tooling. The wider OCR and enhancement pipeline is a team effort.',
-      'Identity verification (eKYC): work on Myanmar NRC document classification, OCR corrections and moire/liveness model evaluation, including dataset quality, threshold selection and ONNX deployment checks.',
-      'Education workflows: develop retrieval and lookup capabilities for textbook content and exercises, and integrate AI assistants into teacher/student workflows.',
+      'AI agent platform: design and implement components across the Python agent service, Go MCP server and LMS integrations. Work includes tool interfaces, role- and screen-aware permissions, human confirmation for sensitive write actions, retrieval and workflow orchestration.',
+      'Document AI and OCR: design and implement the textbook-digitization service/API, asynchronous processing, page-level outputs and operational tooling. I owned the service/API implementation and its integration with the OCR and enhancement components.',
+      'Identity verification (eKYC): implement Myanmar NRC document-classification and OCR improvements, and evaluate moire/liveness models, including dataset quality, threshold selection and ONNX deployment checks.',
+      'Education workflows: design and implement retrieval and lookup capabilities for textbook content and exercises, and integrate AI assistants into teacher/student workflows.',
     ],
   },
   {
@@ -51,11 +51,11 @@ const skills = [
 
     <section class="part"><h2>Selected engineering results</h2><div>
       <ul>
-        <li><strong>eKYC — Myanmar NRC moire/liveness:</strong> evaluated a real-only-data model on two held-out test sets with no training overlap. At the production gate threshold, false rejects fell from 115 to 47 while recall remained 91.4% (19 moire samples missed). This is an offline model evaluation, not a claim of a 91.4% production-wide KPI. <a href="https://github.com/Techainer/myanmar-idcard/pull/72" target="_blank" rel="noreferrer">PR #72 — evaluation and methodology</a>.</li>
+        <li><strong>eKYC — Myanmar NRC moire/liveness:</strong> evaluated a model trained on cleaned real-only data against held-out image sets. Compared with the earlier v1 checkpoint at its operating threshold, false rejects fell from 147 to 47 while recall stayed at 91.4%; compared with v6ep13, false rejects fell from 115 to 47 while recall changed from 91.9% to 91.4%. This is an offline evaluation on held-out images, not a production-wide KPI. <a href="https://github.com/Techainer/myanmar-idcard/pull/72" target="_blank" rel="noreferrer">PR #72 — evaluation and methodology</a>.</li>
         <li><strong>Document-processing API — latency under concurrent reads:</strong> in an A/B benchmark with four concurrent clients, p99 latency for page/artifact reads decreased from 49.2 ms to 11.8 ms. During a four-page OCR job, health-check maximum latency decreased from 2,824 ms to 126 ms, with zero probes above 200 ms after the change. Each side was run once, so treat this as a measured benchmark rather than a broad throughput claim. <a href="https://github.com/Techainer/material_creator/pull/30" target="_blank" rel="noreferrer">PR #30 — benchmark setup and results</a>.</li>
         <li><strong>School platform — database query performance:</strong> on a development dataset with 848k attendance records, an EXPLAIN ANALYZE benchmark for `find_at_risk_students` decreased from 4,344 ms to 972 ms (about 4.5× faster); buffer hits decreased from 1.24M to 0.40M. This measured the query on dev data, not end-to-end agent response time. <a href="https://github.com/Techainer/prj-ths-agent-platform/pull/122" target="_blank" rel="noreferrer">PR #122 — query plan and benchmark</a>.</li>
         <li><strong>Agent efficiency — school-admin local-stack evaluation:</strong> for the evaluated school-admin scenarios, average prompt tokens per turn decreased from about 25.1k to 14.0k (about 44%), and model calls per turn decreased from about 2.32 to 1.60 (about 31%), while all evaluated runs passed on both versions. The evaluation used a local stack and seeded scenarios; it is not a production-wide usage metric. <a href="https://github.com/Techainer/prj-ths-agent-platform/pull/122" target="_blank" rel="noreferrer">PR #122 — evaluation methodology</a>.</li>
-        <li><strong>Textbook digitization:</strong> contributed to the API/service layer used in a team workflow that processed a 204-book batch, including asynchronous jobs, page-level results, persistence and operational tooling. The batch result is team-level context, not an individual throughput claim. <a href="https://github.com/Techainer/material_creator/pull/25" target="_blank" rel="noreferrer">PR #25 — service scope and verification</a>.</li>
+        <li><strong>Textbook digitization:</strong> designed and implemented the asynchronous API/service layer, page-level result handling, persistence and operational tooling used in a 204-book processing batch. The batch is workload evidence, not a per-worker throughput claim. <a href="https://github.com/Techainer/material_creator/pull/25" target="_blank" rel="noreferrer">PR #25 — service scope and verification</a>.</li>
       </ul>
       <p><small>Metrics are shown with their evaluation context. Offline model evaluations, development-database benchmarks and local-stack measurements are distinguished from production-wide KPIs.</small></p>
     </div></section>
