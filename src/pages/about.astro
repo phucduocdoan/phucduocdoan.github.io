@@ -9,10 +9,11 @@ const jobs = [
     dates: 'Dec 2025 – present',
     text: 'I build AI features for education and identity-verification products, from the model to the backend service.',
     items: [
-      ['AI assistant for school staff:', 'with the team, built the agent service and tools that let staff look up and update school records by chatting, with a confirmation before every change. For school administrators, cut prompt tokens per turn by 44% (25k to 14k) and model calls by 30%, with every test scenario still passing. Made a slow attendance report 4.5x faster (4.3 s to 1.0 s on 848,000 records).'],
-      ['Identity verification (eKYC):', 'retrained the model that detects ID cards photographed from a screen. Genuine cards wrongly rejected fell from 115 to 47 out of 269 (59% fewer) in offline tests, while it still catches 91% of the fakes.'],
-      ['Textbook digitization:', 'built the pipeline and job API that turn scanned textbooks into text, figures and quiz questions. It processed a batch of 204 books (20,706 pages).'],
-      ['Exercise search for an AI tutor:', 'finds the exact exercise a student asks for among 21,000+ textbook questions. The right one ranks first in 89.6% of 2,459 test queries and in the top 5 in 95.5%.'],
+      ['AI agent and MCP server for school staff:', 'with the team, built the agent service and hardened the Go MCP server that let staff look up and update school records by chatting. Each role sees only its own tools, every write waits for the user to confirm, and a retried request never writes twice; the server passes all 59 MCP Inspector conformance checks. For school administrators, cut prompt tokens per turn by 44% (25k to 14k) and model calls by 30%, with every test scenario still passing. Made a slow attendance report 4.5x faster (4.3 s to 1.0 s on 848,000 records).'],
+      ['Myanmar ID-card verification (eKYC):', 'retrained the ResNet50 model that detects Myanmar national ID cards (NRC) photographed from a screen, after cleaning the training data down to real photos only. Genuine cards wrongly rejected fell from 115 to 47 out of 269 (59% fewer) in offline tests, while it still catches 91% of the fakes. Also built a check for covered text on the card: on a synthetic test set it blocks 504 of 796 covered cards and only 4 of 178 clean ones.'],
+      ['Vietnamese ID-card OCR:', 'retrained the text recognizer for variable-width lines and batched all lines of a card into one request, making text recognition 1.5x faster at the same accuracy as the production model.'],
+      ['Textbook digitization:', 'built the pipeline (OCR on vLLM, figure upscaling, quiz detection) and the job API that turn scanned textbooks into text, figures and quiz questions. It processed a batch of 204 books (20,706 pages).'],
+      ['Exercise search for an AI tutor:', 'finds the exact exercise a student asks for among 21,000+ textbook questions, using page lookup plus keyword and vector search with reranking. The right one ranks first in 89.6% of 2,459 test queries and in the top 5 in 95.5%.'],
     ],
   },
   {
