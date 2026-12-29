@@ -79,8 +79,8 @@ const gallery = d.figures;
     <p class="cta">
       {d.cta}{' '}
       {d.repo
-        ? <>The code is <a href={d.repo}>on GitHub</a>, and you can reach me there.</>
-        : upworkOn ? <>Message me on <a href={SITE.upwork}>Upwork</a> or find me on <a href={SITE.github}>GitHub</a>.</> : <>You can reach me on <a href={SITE.github}>GitHub</a>.</>}
+        ? <>The code is <a href={d.repo}>on GitHub</a>, and you can email me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>
+        : upworkOn ? <>Message me on <a href={SITE.upwork}>Upwork</a> or find me on <a href={SITE.github}>GitHub</a>.</> : <>Email me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>}
     </p>
   </article>
 </Base>

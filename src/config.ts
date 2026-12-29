@@ -7,6 +7,7 @@ export const SITE = {
     'AI Engineer building document-processing workflows, retrieval-based assistants and practical AI integrations.',
   location: 'Viet Nam, GMT+7',
   github: 'https://github.com/phucduocdoan',
+  email: 'doanphucduoc2@gmail.com',
   // Upwork is hidden everywhere while this is empty.
   upwork: '',
   defaultOg: '/og/home.png',

@@ -67,7 +67,7 @@ const jsonLd = person
       </header>
       <main id="main"><slot /></main>
       <footer class="site">
-        {SITE.name} &middot; {SITE.location} &middot; <a href={SITE.github}>GitHub</a>
+        {SITE.name} &middot; {SITE.location} &middot; <a href={`mailto:${SITE.email}`}>Email</a> &middot; <a href={SITE.github}>GitHub</a>
       </footer>
     </div>
   </body>
