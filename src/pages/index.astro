@@ -6,7 +6,7 @@ import { SITE, upworkOn } from '../config';
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title={`${SITE.name} | ${SITE.title}`} description={SITE.description} path="/" person>
-  <h1 class="sr">{SITE.name}, AI Application Engineer</h1>
+  <h1 class="sr">{SITE.name}, AI Engineer</h1>
   <div class="intro">
     <p>I build AI-powered software that helps teams work with documents, business data and knowledge. My focus is on <strong>Document AI, RAG and workflow automation</strong> — from model integration to the backend services that make a solution usable.</p>
     <p>At <strong>Techainer</strong>, I contribute to AI applications for education and identity-verification workflows. Independently, I build and evaluate practical tools for spreadsheet analysis and knowledge retrieval.</p>

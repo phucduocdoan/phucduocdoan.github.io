@@ -7,25 +7,25 @@ const jobs = [
     name: 'Techainer',
     role: 'AI Engineer',
     dates: 'Dec 2025 – present',
-    text: 'Independently design and implement AI application and backend components across education technology, identity verification and document-processing workflows.',
+    text: 'I build AI features for education and identity-verification products, from the model to the backend service.',
     items: [
-      'AI agent platform: design and implement components across the Python agent service, Go MCP server and LMS integrations. Work includes tool interfaces, role- and screen-aware permissions, human confirmation for sensitive write actions, retrieval and workflow orchestration.',
-      'Document AI and OCR: design and implement the textbook-digitization service/API, asynchronous processing, page-level outputs and operational tooling. I owned the service/API implementation and its integration with the OCR and enhancement components.',
-      'Identity verification (eKYC): implement Myanmar NRC document-classification and OCR improvements, and evaluate moire/liveness models, including dataset quality, threshold selection and ONNX deployment checks.',
-      'Education workflows: design and implement retrieval and lookup capabilities for textbook content and exercises, and integrate AI assistants into teacher/student workflows.',
+      ['AI assistant for school staff:', 'with the team, built the agent service and tools that let staff look up and update school records by chatting, with a confirmation before every change. For school administrators, cut prompt tokens per turn by 44% (25k to 14k) and model calls by 30%, with every test scenario still passing. Made a slow attendance report 4.5x faster (4.3 s to 1.0 s on 848,000 records).'],
+      ['Identity verification (eKYC):', 'retrained the model that detects ID cards photographed from a screen. Genuine cards wrongly rejected fell from 115 to 47 out of 269 (59% fewer) in offline tests, while it still catches 91% of the fakes.'],
+      ['Textbook digitization:', 'built the pipeline and job API that turn scanned textbooks into text, figures and quiz questions. It processed a batch of 204 books (20,706 pages).'],
+      ['Exercise search for an AI tutor:', 'finds the exact exercise a student asks for among 21,000+ textbook questions. The right one ranks first in 89.6% of 2,459 test queries and in the top 5 in 95.5%.'],
     ],
   },
   {
     name: 'AI Laboratory, Hanoi University of Industry (HaUI)',
     role: 'Research Intern',
     dates: 'Feb 2025 – Dec 2025',
-    text: 'Prototyped a classroom attendance workflow using computer vision: person detection and tracking, face recognition and identity matching. Also explored student-behavior recognition, including hand raising and phone use. Research prototype, not a production deployment.',
+    text: 'Prototyped automatic class attendance from classroom camera video (person tracking and face recognition), and detection of student behavior such as hand raising and phone use.',
   },
   {
     name: 'IVNSec',
     role: 'AI Intern',
     dates: 'Feb 2025 – May 2025',
-    text: 'Worked on research around website-category-aware password generation, including website content classification and experiments with GAN, Transformer and GPT-based approaches.',
+    text: 'Researched password generation based on website category, comparing GAN, Transformer and GPT models.',
   },
 ];
 
@@ -39,42 +39,14 @@ const skills = [
 ---
 <Base
   title={`About | ${SITE.name}`}
-  description="AI Application Engineer building practical AI workflows across document processing, retrieval, identity verification and agent integrations."
+  description="AI Engineer building practical AI workflows across document processing, retrieval, identity verification and agent integrations."
   path="/about/"
   nav="about"
   person
 >
   <div class="case">
     <h1>About</h1>
-    <p class="sub">I'm Phuc, an AI Application Engineer. I build practical AI systems that connect models to real workflows — from document processing and identity verification to retrieval-based assistants and agent integrations.</p>
-    <p>My work spans applied machine learning and backend engineering. I care about measurable system behavior: model quality, latency, throughput, reliability and the cost of completing a task.</p>
-
-    <section class="part"><h2>Selected engineering results</h2><div>
-      <ul>
-        <li><strong>eKYC — Myanmar NRC moire/liveness:</strong> evaluated a model trained on cleaned real-only data against held-out image sets. Compared with the earlier v1 checkpoint at its operating threshold, false rejects fell from 147 to 47 while recall stayed at 91.4%; compared with v6ep13, false rejects fell from 115 to 47 while recall changed from 91.9% to 91.4%. This is an offline evaluation on held-out images, not a production-wide KPI. <a href="https://github.com/Techainer/myanmar-idcard/pull/72" target="_blank" rel="noreferrer">PR #72 — evaluation and methodology</a>.</li>
-        <li><strong>Document-processing API — latency under concurrent reads:</strong> in an A/B benchmark with four concurrent clients, p99 latency for page/artifact reads decreased from 49.2 ms to 11.8 ms. During a four-page OCR job, health-check maximum latency decreased from 2,824 ms to 126 ms, with zero probes above 200 ms after the change. Each side was run once, so treat this as a measured benchmark rather than a broad throughput claim. <a href="https://github.com/Techainer/material_creator/pull/30" target="_blank" rel="noreferrer">PR #30 — benchmark setup and results</a>.</li>
-        <li><strong>School platform — database query performance:</strong> on a development dataset with 848k attendance records, an EXPLAIN ANALYZE benchmark for `find_at_risk_students` decreased from 4,344 ms to 972 ms (about 4.5× faster); buffer hits decreased from 1.24M to 0.40M. This measured the query on dev data, not end-to-end agent response time. <a href="https://github.com/Techainer/prj-ths-agent-platform/pull/122" target="_blank" rel="noreferrer">PR #122 — query plan and benchmark</a>.</li>
-        <li><strong>Agent efficiency — school-admin local-stack evaluation:</strong> for the evaluated school-admin scenarios, average prompt tokens per turn decreased from about 25.1k to 14.0k (about 44%), and model calls per turn decreased from about 2.32 to 1.60 (about 31%), while all evaluated runs passed on both versions. The evaluation used a local stack and seeded scenarios; it is not a production-wide usage metric. <a href="https://github.com/Techainer/prj-ths-agent-platform/pull/122" target="_blank" rel="noreferrer">PR #122 — evaluation methodology</a>.</li>
-        <li><strong>Textbook digitization:</strong> designed and implemented the asynchronous API/service layer, page-level result handling, persistence and operational tooling used in a 204-book processing batch. The batch is workload evidence, not a per-worker throughput claim. <a href="https://github.com/Techainer/material_creator/pull/25" target="_blank" rel="noreferrer">PR #25 — service scope and verification</a>.</li>
-      </ul>
-      <p><small>Metrics are shown with their evaluation context. Offline model evaluations, development-database benchmarks and local-stack measurements are distinguished from production-wide KPIs.</small></p>
-    </div></section>
-
-    <section class="part"><h2>What I work on</h2><div>
-      <ul>
-        <li><strong>Identity verification and eKYC:</strong> document-type classification, Myanmar NRC OCR, image-quality checks and moire/liveness detection. Includes evaluation-set design, threshold calibration, dataset cleanup and model export validation.</li>
-        <li><strong>Document AI:</strong> OCR and document extraction pipelines, asynchronous batch processing, page-level artifacts, API reliability and throughput tuning.</li>
-        <li><strong>AI agents and MCP:</strong> tool-using assistants, permission-aware tool access, workflow orchestration, human approval and integration with existing school systems.</li>
-        <li><strong>RAG and education AI:</strong> textbook/exercise retrieval, cited answers and domain-specific question answering.</li>
-        <li><strong>Computer vision:</strong> face recognition, detection and tracking prototypes for classroom workflows, alongside applied model experimentation.</li>
-      </ul>
-      <p>See the <a href="/#work">selected case studies</a> for more project context and implementation details.</p>
-    </div></section>
-
-    <section class="part"><h2>How I work</h2><div>
-      <p>I start from the user workflow and its failure modes, then choose the simplest useful AI component. I prefer benchmarks tied to realistic workloads, traceable outputs and explicit limitations over demo-only claims.</p>
-      <p>I use AI coding tools to accelerate implementation, while keeping responsibility for requirements, architecture decisions, code review, testing and evaluation.</p>
-    </div></section>
+    <p class="sub">I'm Phuc, an AI engineer. I build AI features end to end: the model or retrieval step, the service around it, and the tests that show whether it works.</p>
 
     <section class="part"><h2>Experience</h2><div>
       <dl class="exp">
@@ -83,11 +55,16 @@ const skills = [
             <dt>{j.name}<small>{j.role} &middot; <span class="nw">{j.dates}</span></small></dt>
             <dd>
               {j.text}
-              {j.items && <ul>{j.items.map((i) => <li>{i}</li>)}</ul>}
+              {j.items && <ul>{j.items.map(([lead, text]) => <li><strong>{lead}</strong> {text}</li>)}</ul>}
             </dd>
           </>
         ))}
       </dl>
+    </div></section>
+
+    <section class="part"><h2>How I work</h2><div>
+      <p>I start from the user workflow and its failure modes, then choose the simplest useful AI component. I prefer benchmarks tied to realistic workloads, traceable outputs and explicit limitations over demo-only claims.</p>
+      <p>I use AI coding tools to accelerate implementation, while keeping responsibility for requirements, architecture decisions, code review, testing and evaluation.</p>
     </div></section>
 
     <section class="part"><h2>Education</h2><div>

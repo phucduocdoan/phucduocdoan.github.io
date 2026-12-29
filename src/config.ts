@@ -2,9 +2,9 @@
 export const SITE = {
   url: 'https://phucduocdoan.github.io',
   name: 'Phuc Duoc Doan',
-  title: 'AI Application Engineer | Document AI, RAG & Workflow Automation',
+  title: 'AI Engineer | Document AI, RAG & Workflow Automation',
   description:
-    'AI Application Engineer building document-processing workflows, retrieval-based assistants and practical AI integrations.',
+    'AI Engineer building document-processing workflows, retrieval-based assistants and practical AI integrations.',
   location: 'Viet Nam, GMT+7',
   github: 'https://github.com/phucduocdoan',
   // Upwork is hidden everywhere while this is empty.
